@@ -12,6 +12,7 @@ __version__ = "0.0.0"
 # Define package exports
 __all__ = [
     "AccountAnalyticsApi",
+    "AuditLogApi",
     "BiContainersApi",
     "CollectionAgentsApi",
     "CollectionDataStoresApi",
@@ -49,6 +50,13 @@ __all__ = [
     "AthenaCredentialsOut",
     "AthenaCredentialsPatch",
     "AthenaCredentialsValidateIn",
+    "AuditLogActorType",
+    "AuditLogAgentActivityOut",
+    "AuditLogApiProtocol",
+    "AuditLogEntryOut",
+    "AuditLogEventType",
+    "AuditLogObjectRefOut",
+    "AuditLogOutcome",
     "AuthHeadersCredentialsIn",
     "AuthenticationType",
     "AwsCollectionAgentIn",
@@ -297,6 +305,7 @@ __all__ = [
     "OracleCredentialsOut",
     "OracleCredentialsPatch",
     "OracleCredentialsValidateIn",
+    "PagedAuditLogEntryOut",
     "PagedConnectionOut",
     "PagedCredentialsSummaryOut",
     "PagedWarehouseOut",
@@ -403,6 +412,7 @@ __all__ = [
 
 # import apis into sdk package
 from pycarlo2.api.account_analytics_api import AccountAnalyticsApi as AccountAnalyticsApi
+from pycarlo2.api.audit_log_api import AuditLogApi as AuditLogApi
 from pycarlo2.api.bi_containers_api import BiContainersApi as BiContainersApi
 from pycarlo2.api.collection_agents_api import CollectionAgentsApi as CollectionAgentsApi
 from pycarlo2.api.collection_data_stores_api import CollectionDataStoresApi as CollectionDataStoresApi
@@ -441,6 +451,13 @@ from pycarlo2.models.athena_credentials_in import AthenaCredentialsIn as AthenaC
 from pycarlo2.models.athena_credentials_out import AthenaCredentialsOut as AthenaCredentialsOut
 from pycarlo2.models.athena_credentials_patch import AthenaCredentialsPatch as AthenaCredentialsPatch
 from pycarlo2.models.athena_credentials_validate_in import AthenaCredentialsValidateIn as AthenaCredentialsValidateIn
+from pycarlo2.models.audit_log_actor_type import AuditLogActorType as AuditLogActorType
+from pycarlo2.models.audit_log_agent_activity_out import AuditLogAgentActivityOut as AuditLogAgentActivityOut
+from pycarlo2.models.audit_log_api_protocol import AuditLogApiProtocol as AuditLogApiProtocol
+from pycarlo2.models.audit_log_entry_out import AuditLogEntryOut as AuditLogEntryOut
+from pycarlo2.models.audit_log_event_type import AuditLogEventType as AuditLogEventType
+from pycarlo2.models.audit_log_object_ref_out import AuditLogObjectRefOut as AuditLogObjectRefOut
+from pycarlo2.models.audit_log_outcome import AuditLogOutcome as AuditLogOutcome
 from pycarlo2.models.auth_headers_credentials_in import AuthHeadersCredentialsIn as AuthHeadersCredentialsIn
 from pycarlo2.models.authentication_type import AuthenticationType as AuthenticationType
 from pycarlo2.models.aws_collection_agent_in import AwsCollectionAgentIn as AwsCollectionAgentIn
@@ -689,6 +706,7 @@ from pycarlo2.models.oracle_credentials_in import OracleCredentialsIn as OracleC
 from pycarlo2.models.oracle_credentials_out import OracleCredentialsOut as OracleCredentialsOut
 from pycarlo2.models.oracle_credentials_patch import OracleCredentialsPatch as OracleCredentialsPatch
 from pycarlo2.models.oracle_credentials_validate_in import OracleCredentialsValidateIn as OracleCredentialsValidateIn
+from pycarlo2.models.paged_audit_log_entry_out import PagedAuditLogEntryOut as PagedAuditLogEntryOut
 from pycarlo2.models.paged_connection_out import PagedConnectionOut as PagedConnectionOut
 from pycarlo2.models.paged_credentials_summary_out import PagedCredentialsSummaryOut as PagedCredentialsSummaryOut
 from pycarlo2.models.paged_warehouse_out import PagedWarehouseOut as PagedWarehouseOut

@@ -24,7 +24,7 @@ class FieldErrorOut(BaseModel):
     code: StrictStr = Field(description="Machine-readable code identifying the kind of validation failure.")
     message: StrictStr = Field(description="Human-readable explanation of why this field failed validation.")
     extra: Optional[Dict[str, StrictStr]] = Field(default=None, description="Values that parameterize `message`, for a client that renders its own text instead of showing `message` directly. Absent when there is nothing to report.")
-    user_message: Optional[StrictStr] = Field(default=None, description="Position to continue from, as returned in `next_cursor` by the previous page. Omit it to start from the first page. The value is opaque; do not build or modify one.")
+    user_message: Optional[StrictStr] = Field(default=None, description="Comma-separated emails. Only entries by these identities. Every Monte Carlo AI agent is listed under one shared address, which matches them all; `actor_types=agent` does too. At most 100 emails.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["field", "code", "message", "extra", "user_message"]
 

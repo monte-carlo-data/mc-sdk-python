@@ -10,6 +10,14 @@ docs/AthenaCredentialsIn.md
 docs/AthenaCredentialsOut.md
 docs/AthenaCredentialsPatch.md
 docs/AthenaCredentialsValidateIn.md
+docs/AuditLogActorType.md
+docs/AuditLogAgentActivityOut.md
+docs/AuditLogApi.md
+docs/AuditLogApiProtocol.md
+docs/AuditLogEntryOut.md
+docs/AuditLogEventType.md
+docs/AuditLogObjectRefOut.md
+docs/AuditLogOutcome.md
 docs/AuthHeadersCredentialsIn.md
 docs/AuthenticationType.md
 docs/AwsCollectionAgentIn.md
@@ -269,6 +277,7 @@ docs/OracleCredentialsIn.md
 docs/OracleCredentialsOut.md
 docs/OracleCredentialsPatch.md
 docs/OracleCredentialsValidateIn.md
+docs/PagedAuditLogEntryOut.md
 docs/PagedConnectionOut.md
 docs/PagedCredentialsSummaryOut.md
 docs/PagedWarehouseOut.md
@@ -377,6 +386,7 @@ docs/WarehousesApi.md
 pycarlo2/__init__.py
 pycarlo2/api/__init__.py
 pycarlo2/api/account_analytics_api.py
+pycarlo2/api/audit_log_api.py
 pycarlo2/api/bi_containers_api.py
 pycarlo2/api/collection_agents_api.py
 pycarlo2/api/collection_data_stores_api.py
@@ -407,6 +417,13 @@ pycarlo2/models/athena_credentials_in.py
 pycarlo2/models/athena_credentials_out.py
 pycarlo2/models/athena_credentials_patch.py
 pycarlo2/models/athena_credentials_validate_in.py
+pycarlo2/models/audit_log_actor_type.py
+pycarlo2/models/audit_log_agent_activity_out.py
+pycarlo2/models/audit_log_api_protocol.py
+pycarlo2/models/audit_log_entry_out.py
+pycarlo2/models/audit_log_event_type.py
+pycarlo2/models/audit_log_object_ref_out.py
+pycarlo2/models/audit_log_outcome.py
 pycarlo2/models/auth_headers_credentials_in.py
 pycarlo2/models/authentication_type.py
 pycarlo2/models/aws_collection_agent_in.py
@@ -655,6 +672,7 @@ pycarlo2/models/oracle_credentials_in.py
 pycarlo2/models/oracle_credentials_out.py
 pycarlo2/models/oracle_credentials_patch.py
 pycarlo2/models/oracle_credentials_validate_in.py
+pycarlo2/models/paged_audit_log_entry_out.py
 pycarlo2/models/paged_connection_out.py
 pycarlo2/models/paged_credentials_summary_out.py
 pycarlo2/models/paged_warehouse_out.py

@@ -17,6 +17,13 @@ from pycarlo2.models.athena_credentials_in import AthenaCredentialsIn
 from pycarlo2.models.athena_credentials_out import AthenaCredentialsOut
 from pycarlo2.models.athena_credentials_patch import AthenaCredentialsPatch
 from pycarlo2.models.athena_credentials_validate_in import AthenaCredentialsValidateIn
+from pycarlo2.models.audit_log_actor_type import AuditLogActorType
+from pycarlo2.models.audit_log_agent_activity_out import AuditLogAgentActivityOut
+from pycarlo2.models.audit_log_api_protocol import AuditLogApiProtocol
+from pycarlo2.models.audit_log_entry_out import AuditLogEntryOut
+from pycarlo2.models.audit_log_event_type import AuditLogEventType
+from pycarlo2.models.audit_log_object_ref_out import AuditLogObjectRefOut
+from pycarlo2.models.audit_log_outcome import AuditLogOutcome
 from pycarlo2.models.auth_headers_credentials_in import AuthHeadersCredentialsIn
 from pycarlo2.models.authentication_type import AuthenticationType
 from pycarlo2.models.aws_collection_agent_in import AwsCollectionAgentIn
@@ -265,6 +272,7 @@ from pycarlo2.models.oracle_credentials_in import OracleCredentialsIn
 from pycarlo2.models.oracle_credentials_out import OracleCredentialsOut
 from pycarlo2.models.oracle_credentials_patch import OracleCredentialsPatch
 from pycarlo2.models.oracle_credentials_validate_in import OracleCredentialsValidateIn
+from pycarlo2.models.paged_audit_log_entry_out import PagedAuditLogEntryOut
 from pycarlo2.models.paged_connection_out import PagedConnectionOut
 from pycarlo2.models.paged_credentials_summary_out import PagedCredentialsSummaryOut
 from pycarlo2.models.paged_warehouse_out import PagedWarehouseOut

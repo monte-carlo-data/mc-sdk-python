@@ -24,7 +24,7 @@ class PagedAuditLogEntryOut(BaseModel):
     items: List[AuditLogEntryOut] = Field(description="The items on this page, in the list's sort order.")
     next_cursor: Optional[StrictStr] = Field(description="Pass this as `cursor` to fetch the next page. Null when this is the last page.")
     has_more: StrictBool = Field(description="Whether there are more items after this page.")
-    count: Optional[StrictInt] = Field(description="Total number of items across every page. Always null: this list does not count its items.")
+    count: Optional[StrictInt] = Field(description="Total number of items across every page, counted when this page was read. Only returned when the request set `with_count=true`; null otherwise, or when counting took too long. Items added between pages can make it differ from what paging returns.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["items", "next_cursor", "has_more", "count"]
 

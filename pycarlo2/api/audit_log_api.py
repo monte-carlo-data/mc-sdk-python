@@ -36,6 +36,7 @@ class AuditLogApi:
         include_read_only_calls: Annotated[Optional[StrictBool], Field(description="`true` to include read-only API calls. `false`, the default, leaves them out.")] = None,
         cursor: Annotated[Optional[StrictStr], Field(description="Position to continue from, as returned in `next_cursor` by the previous page. Omit it to start from the first page. The value is opaque; do not build or modify one.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Maximum number of items to return, between 1 and 100.")] = None,
+        with_count: Annotated[Optional[StrictBool], Field(description="Whether to also return the total number of items across every page, in `count`. Off by default: counting costs an extra query.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -63,6 +64,10 @@ class AuditLogApi:
         
         A read that takes too long, or whose store fails, answers 503 `audit_log_unavailable`:
         retry, or narrow the time range. Requires the audit logging feature of your plan.
+        
+        With `with_count=true`, `count` holds the number of entries the filters match across the
+        whole range. It is counted on each request, so it can change between pages as entries
+        arrive. It is null when counting took too long; the entries are still returned.
 
         :param start_time: The start of the time range, inclusive, as ISO 8601. (required)
         :type start_time: datetime
@@ -84,6 +89,8 @@ class AuditLogApi:
         :type cursor: str
         :param limit: Maximum number of items to return, between 1 and 100.
         :type limit: int
+        :param with_count: Whether to also return the total number of items across every page, in `count`. Off by default: counting costs an extra query.
+        :type with_count: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -117,6 +124,7 @@ class AuditLogApi:
             include_read_only_calls=include_read_only_calls,
             cursor=cursor,
             limit=limit,
+            with_count=with_count,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -154,6 +162,7 @@ class AuditLogApi:
         include_read_only_calls,
         cursor,
         limit,
+        with_count,
         _request_auth,
         _content_type,
         _headers,
@@ -233,6 +242,10 @@ class AuditLogApi:
         if limit is not None:
             
             _query_params.append(('limit', limit))
+            
+        if with_count is not None:
+            
+            _query_params.append(('with_count', with_count))
             
         # process the header parameters
         # process the form parameters

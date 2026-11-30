@@ -8,7 +8,7 @@ Method | HTTP request | Description
 
 
 # **list_audit_log_entries**
-> PagedAuditLogEntryOut list_audit_log_entries(start_time, end_time=end_time, actor_emails=actor_emails, actor_types=actor_types, event_types=event_types, outcomes=outcomes, object_refs=object_refs, include_read_only_calls=include_read_only_calls, cursor=cursor, limit=limit)
+> PagedAuditLogEntryOut list_audit_log_entries(start_time, end_time=end_time, actor_emails=actor_emails, actor_types=actor_types, event_types=event_types, outcomes=outcomes, object_refs=object_refs, include_read_only_calls=include_read_only_calls, cursor=cursor, limit=limit, with_count=with_count)
 
 List your account's audit log entries
 
@@ -24,6 +24,10 @@ request with other filters is refused with a 422 on `cursor`. Entries older than
 
 A read that takes too long, or whose store fails, answers 503 `audit_log_unavailable`:
 retry, or narrow the time range. Requires the audit logging feature of your plan.
+
+With `with_count=true`, `count` holds the number of entries the filters match across the
+whole range. It is counted on each request, so it can change between pages as entries
+arrive. It is null when counting took too long; the entries are still returned.
 
 ### Example
 
@@ -65,10 +69,11 @@ with pycarlo2.ApiClient(configuration) as api_client:
     include_read_only_calls = False # bool | `true` to include read-only API calls. `false`, the default, leaves them out. (optional) (default to False)
     cursor = 'cursor_example' # str | Position to continue from, as returned in `next_cursor` by the previous page. Omit it to start from the first page. The value is opaque; do not build or modify one. (optional)
     limit = 50 # int | Maximum number of items to return, between 1 and 100. (optional) (default to 50)
+    with_count = False # bool | Whether to also return the total number of items across every page, in `count`. Off by default: counting costs an extra query. (optional) (default to False)
 
     try:
         # List your account's audit log entries
-        api_response = api_instance.list_audit_log_entries(start_time, end_time=end_time, actor_emails=actor_emails, actor_types=actor_types, event_types=event_types, outcomes=outcomes, object_refs=object_refs, include_read_only_calls=include_read_only_calls, cursor=cursor, limit=limit)
+        api_response = api_instance.list_audit_log_entries(start_time, end_time=end_time, actor_emails=actor_emails, actor_types=actor_types, event_types=event_types, outcomes=outcomes, object_refs=object_refs, include_read_only_calls=include_read_only_calls, cursor=cursor, limit=limit, with_count=with_count)
         print("The response of AuditLogApi->list_audit_log_entries:\n")
         pprint(api_response)
     except Exception as e:
@@ -92,6 +97,7 @@ Name | Type | Description  | Notes
  **include_read_only_calls** | **bool**| &#x60;true&#x60; to include read-only API calls. &#x60;false&#x60;, the default, leaves them out. | [optional] [default to False]
  **cursor** | **str**| Position to continue from, as returned in &#x60;next_cursor&#x60; by the previous page. Omit it to start from the first page. The value is opaque; do not build or modify one. | [optional] 
  **limit** | **int**| Maximum number of items to return, between 1 and 100. | [optional] [default to 50]
+ **with_count** | **bool**| Whether to also return the total number of items across every page, in &#x60;count&#x60;. Off by default: counting costs an extra query. | [optional] [default to False]
 
 ### Return type
 

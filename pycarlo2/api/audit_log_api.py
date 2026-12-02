@@ -67,7 +67,9 @@ class AuditLogApi:
         
         With `with_count=true`, `count` holds the number of entries the filters match across the
         whole range. It is counted on each request, so it can change between pages as entries
-        arrive. It is null when counting took too long; the entries are still returned.
+        arrive. Counting stops at a limit. Once that many entries match, `count` is null and
+        `count_at_least` holds the limit. `count` is also null when counting took too long; the
+        entries are still returned.
 
         :param start_time: The start of the time range, inclusive, as ISO 8601. (required)
         :type start_time: datetime

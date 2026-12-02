@@ -24,9 +24,10 @@ class PagedAuditLogEntryOut(BaseModel):
     items: List[AuditLogEntryOut] = Field(description="The items on this page, in the list's sort order.")
     next_cursor: Optional[StrictStr] = Field(description="Pass this as `cursor` to fetch the next page. Null when this is the last page.")
     has_more: StrictBool = Field(description="Whether there are more items after this page.")
-    count: Optional[StrictInt] = Field(description="Total number of items across every page, counted when this page was read. Only returned when the request set `with_count=true`; null otherwise, or when counting took too long. Items added between pages can make it differ from what paging returns.")
+    count: Optional[StrictInt] = Field(description="Total number of items across every page, counted when this page was read. Only returned when the request set `with_count=true`; null otherwise, when counting took too long, or when `count_at_least` is set. Items added between pages can make it differ from what paging returns.")
+    count_at_least: Optional[StrictInt] = Field(description="Set instead of `count` when at least this many items match, so counting stopped. Null otherwise.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["items", "next_cursor", "has_more", "count"]
+    __properties: ClassVar[List[str]] = ["items", "next_cursor", "has_more", "count", "count_at_least"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +92,11 @@ class PagedAuditLogEntryOut(BaseModel):
         if self.count is None and "count" in self.model_fields_set:
             _dict['count'] = None
 
+        # set to None if count_at_least (nullable) is None
+        # and model_fields_set contains the field
+        if self.count_at_least is None and "count_at_least" in self.model_fields_set:
+            _dict['count_at_least'] = None
+
         return _dict
 
     @classmethod
@@ -106,7 +112,8 @@ class PagedAuditLogEntryOut(BaseModel):
             "items": [AuditLogEntryOut.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None,
             "next_cursor": obj.get("next_cursor"),
             "has_more": obj.get("has_more"),
-            "count": obj.get("count")
+            "count": obj.get("count"),
+            "count_at_least": obj.get("count_at_least")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

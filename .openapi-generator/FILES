@@ -20,6 +20,7 @@ docs/AuditLogObjectRefOut.md
 docs/AuditLogOutcome.md
 docs/AuthHeadersCredentialsIn.md
 docs/AuthenticationType.md
+docs/AwsAuthType.md
 docs/AwsCollectionAgentIn.md
 docs/AwsCollectionAgentOut.md
 docs/AwsCollectionAgentPatch.md
@@ -426,6 +427,7 @@ pycarlo2/models/audit_log_object_ref_out.py
 pycarlo2/models/audit_log_outcome.py
 pycarlo2/models/auth_headers_credentials_in.py
 pycarlo2/models/authentication_type.py
+pycarlo2/models/aws_auth_type.py
 pycarlo2/models/aws_collection_agent_in.py
 pycarlo2/models/aws_collection_agent_out.py
 pycarlo2/models/aws_collection_agent_patch.py

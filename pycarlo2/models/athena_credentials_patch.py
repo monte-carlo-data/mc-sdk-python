@@ -13,6 +13,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, Optional
 from typing_extensions import Annotated
+from pycarlo2.models.aws_auth_type import AwsAuthType
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -21,15 +22,17 @@ class AthenaCredentialsPatch(BaseModel):
     """
     A change to existing Athena credentials.
     
-    A field left out is unchanged. A field set to null is cleared. `assumable_role` cannot be
-    cleared. Sending an empty body returns the credentials as they are.
+    A field left out is unchanged. A field set to null is cleared. `assumable_role` is cleared
+    only by setting `auth_type` to `iam`. Sending an empty body returns the credentials as they
+    are.
     """ # noqa: E501
-    assumable_role: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=2048)]] = Field(default=None, description="ARN of the IAM role in your AWS account that the deployment assumes.")
-    external_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=1224)]] = Field(default=None, description="External id your role's trust policy requires, if it requires one. It is not the deployment's `aws_external_id`.")
+    auth_type: Optional[AwsAuthType] = Field(default=None, description="How the deployment authenticates to AWS. `iam_assume_role`, the default, assumes `assumable_role`. `iam` uses the collection agent's own AWS role, and needs a deployment with an AWS collection agent. Omit it to keep the current one. `iam` removes the stored `assumable_role` and `external_id`.")
+    assumable_role: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=2048)]] = Field(default=None, description="ARN of the IAM role in your AWS account that the deployment assumes. Setting it switches to `iam_assume_role`. To remove it, set `auth_type` to `iam`.")
+    external_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=1224)]] = Field(default=None, description="External id your role's trust policy requires, if it requires one. It is not the deployment's `aws_external_id`. Refused with `iam`.")
     aws_region: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = Field(default=None, description="AWS region to call. Omit it to use the deployment's own region.")
     catalog: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=256)]] = Field(default=None, description="Athena data catalog to query. Omit it to use `AwsDataCatalog`.")
     workgroup: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=256)]] = Field(default=None, description="Athena workgroup to run queries in. Omit it to use the `primary` workgroup. The role needs permission to start queries in it.")
-    __properties: ClassVar[List[str]] = ["assumable_role", "external_id", "aws_region", "catalog", "workgroup"]
+    __properties: ClassVar[List[str]] = ["auth_type", "assumable_role", "external_id", "aws_region", "catalog", "workgroup"]
 
     @field_validator('assumable_role')
     def assumable_role_validate_regular_expression(cls, value):
@@ -96,6 +99,11 @@ class AthenaCredentialsPatch(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if auth_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.auth_type is None and "auth_type" in self.model_fields_set:
+            _dict['auth_type'] = None
+
         # set to None if assumable_role (nullable) is None
         # and model_fields_set contains the field
         if self.assumable_role is None and "assumable_role" in self.model_fields_set:
@@ -133,6 +141,7 @@ class AthenaCredentialsPatch(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "auth_type": obj.get("auth_type"),
             "assumable_role": obj.get("assumable_role"),
             "external_id": obj.get("external_id"),
             "aws_region": obj.get("aws_region"),

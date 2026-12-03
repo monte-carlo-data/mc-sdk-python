@@ -1,13 +1,14 @@
 # GlueCredentialsPatch
 
-A change to existing Glue credentials.  A field left out is unchanged. A field set to null is cleared. `assumable_role` cannot be cleared. Sending an empty body returns the credentials as they are.
+A change to existing Glue credentials.  A field left out is unchanged. A field set to null is cleared. `assumable_role` is cleared only by setting `auth_type` to `iam`. Sending an empty body returns the credentials as they are.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**assumable_role** | **str** | ARN of the IAM role in your AWS account that the deployment assumes. | [optional] 
-**external_id** | **str** | External id your role&#39;s trust policy requires, if it requires one. It is not the deployment&#39;s &#x60;aws_external_id&#x60;. | [optional] 
+**auth_type** | [**AwsAuthType**](AwsAuthType.md) | How the deployment authenticates to AWS. &#x60;iam_assume_role&#x60;, the default, assumes &#x60;assumable_role&#x60;. &#x60;iam&#x60; uses the collection agent&#39;s own AWS role, and needs a deployment with an AWS collection agent. Omit it to keep the current one. &#x60;iam&#x60; removes the stored &#x60;assumable_role&#x60; and &#x60;external_id&#x60;. | [optional] 
+**assumable_role** | **str** | ARN of the IAM role in your AWS account that the deployment assumes. Setting it switches to &#x60;iam_assume_role&#x60;. To remove it, set &#x60;auth_type&#x60; to &#x60;iam&#x60;. | [optional] 
+**external_id** | **str** | External id your role&#39;s trust policy requires, if it requires one. It is not the deployment&#39;s &#x60;aws_external_id&#x60;. Refused with &#x60;iam&#x60;. | [optional] 
 **aws_region** | **str** | AWS region to call. Omit it to use the deployment&#39;s own region. | [optional] 
 **ssl_ca_data** | **str** | PEM text of a CA certificate to check the AWS endpoint&#39;s certificate against. | [optional] 
 

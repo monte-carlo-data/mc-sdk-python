@@ -59,6 +59,7 @@ __all__ = [
     "AuditLogOutcome",
     "AuthHeadersCredentialsIn",
     "AuthenticationType",
+    "AwsAuthType",
     "AwsCollectionAgentIn",
     "AwsCollectionAgentOut",
     "AwsCollectionAgentPatch",
@@ -460,6 +461,7 @@ from pycarlo2.models.audit_log_object_ref_out import AuditLogObjectRefOut as Aud
 from pycarlo2.models.audit_log_outcome import AuditLogOutcome as AuditLogOutcome
 from pycarlo2.models.auth_headers_credentials_in import AuthHeadersCredentialsIn as AuthHeadersCredentialsIn
 from pycarlo2.models.authentication_type import AuthenticationType as AuthenticationType
+from pycarlo2.models.aws_auth_type import AwsAuthType as AwsAuthType
 from pycarlo2.models.aws_collection_agent_in import AwsCollectionAgentIn as AwsCollectionAgentIn
 from pycarlo2.models.aws_collection_agent_out import AwsCollectionAgentOut as AwsCollectionAgentOut
 from pycarlo2.models.aws_collection_agent_patch import AwsCollectionAgentPatch as AwsCollectionAgentPatch

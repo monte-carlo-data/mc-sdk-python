@@ -1,6 +1,6 @@
 # AthenaCredentialsOut
 
-The role Monte Carlo assumes to run Athena queries. Athena needs no secret.
+How Monte Carlo runs Athena queries: as a role it assumes, or as the collection agent's own AWS role. Athena needs no secret.
 
 ## Properties
 
@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **created_time** | **datetime** | When the credentials were created. | 
 **assumable_role** | **str** | ARN of the IAM role in your AWS account that the deployment assumes. Null unless set. | 
 **external_id** | **str** | External id your role&#39;s trust policy requires, if it requires one. It is not the deployment&#39;s &#x60;aws_external_id&#x60;. Null unless set. | 
+**auth_type** | [**AwsAuthType**](AwsAuthType.md) | How the deployment authenticates to AWS. &#x60;iam_assume_role&#x60;, the default, assumes &#x60;assumable_role&#x60;. &#x60;iam&#x60; uses the collection agent&#39;s own AWS role, and needs a deployment with an AWS collection agent. | 
 **aws_region** | **str** | AWS region to call. Null means the deployment&#39;s own region. | 
 **catalog** | **str** | Athena data catalog to query. Null means &#x60;AwsDataCatalog&#x60;. | 
 **workgroup** | **str** | Athena workgroup to run queries in. Null means the &#x60;primary&#x60; workgroup. | 

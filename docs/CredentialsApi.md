@@ -379,8 +379,10 @@ Name | Type | Description  | Notes
 
 Create Athena credentials
 
-Store the IAM role Monte Carlo assumes to run Athena queries.
+Store how Monte Carlo runs your Athena queries.
 
+Monte Carlo assumes `assumable_role`, or with `auth_type` `iam` uses your collection
+agent's own AWS role. `iam` needs a deployment with an AWS collection agent.
 Athena needs no secret. Create the credentials first, then create a connection that
 references them on a `data-lake` warehouse. Nothing is checked against AWS here.
 
@@ -2041,8 +2043,10 @@ Name | Type | Description  | Notes
 
 Create Glue credentials
 
-Store the IAM role Monte Carlo assumes to read your Glue catalog.
+Store how Monte Carlo reads your Glue catalog.
 
+Monte Carlo assumes `assumable_role`, or with `auth_type` `iam` uses your collection
+agent's own AWS role. `iam` needs a deployment with an AWS collection agent.
 Glue needs no secret. Create the credentials first, then create a connection that
 references them on a `data-lake` warehouse. Nothing is checked against AWS here.
 
@@ -13325,6 +13329,7 @@ Name | Type | Description  | Notes
 **422** | Unprocessable Entity |  -  |
 **429** | Too Many Requests |  -  |
 **503** | Service Unavailable |  -  |
+**409** | Conflict |  -  |
 **401** | Authentication credentials are missing or invalid. |  -  |
 **403** | The request was authenticated, but the caller is not allowed to perform this operation. Read &#x60;code&#x60; to tell the reasons apart: &#x60;account_frozen&#x60; means the account is paused, rather than that the caller lacks permission. |  -  |
 **500** | An unexpected error prevented the request from being processed. |  -  |
@@ -14983,6 +14988,7 @@ Name | Type | Description  | Notes
 **422** | Unprocessable Entity |  -  |
 **429** | Too Many Requests |  -  |
 **503** | Service Unavailable |  -  |
+**409** | Conflict |  -  |
 **401** | Authentication credentials are missing or invalid. |  -  |
 **403** | The request was authenticated, but the caller is not allowed to perform this operation. Read &#x60;code&#x60; to tell the reasons apart: &#x60;account_frozen&#x60; means the account is paused, rather than that the caller lacks permission. |  -  |
 **500** | An unexpected error prevented the request from being processed. |  -  |

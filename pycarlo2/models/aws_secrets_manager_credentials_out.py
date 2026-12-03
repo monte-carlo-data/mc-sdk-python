@@ -29,12 +29,14 @@ class AwsSecretsManagerCredentialsOut(BaseModel):
     created_time: datetime = Field(description="When the credentials were created.")
     bq_project_id: Optional[StrictStr] = Field(description="BigQuery project the connection reads from. Null unless set.")
     sql_warehouse_id: Optional[StrictStr] = Field(description="Databricks SQL warehouse the connection runs queries on. Null unless set.")
+    catalog: Optional[StrictStr] = Field(description="Data catalog to query, for an `athena` or `presto` connection. Null means the default: `AwsDataCatalog` for Athena.")
+    workgroup: Optional[StrictStr] = Field(description="Athena workgroup to run queries in. Null means the `primary` workgroup.")
     aws_secret: StrictStr = Field(description="Name or ARN of the AWS Secrets Manager secret holding the connection's credentials.")
     aws_region: Optional[StrictStr] = Field(description="AWS region of the secret. Null when unset.")
     assumable_role: Optional[StrictStr] = Field(description="ARN of the role the deployment assumes to read the secret. Null when unset.")
     external_id: Optional[StrictStr] = Field(description="External id presented when assuming the role. Null when unset.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "connection_type", "storage_type", "created_time", "bq_project_id", "sql_warehouse_id", "aws_secret", "aws_region", "assumable_role", "external_id"]
+    __properties: ClassVar[List[str]] = ["id", "connection_type", "storage_type", "created_time", "bq_project_id", "sql_warehouse_id", "catalog", "workgroup", "aws_secret", "aws_region", "assumable_role", "external_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -92,6 +94,16 @@ class AwsSecretsManagerCredentialsOut(BaseModel):
         if self.sql_warehouse_id is None and "sql_warehouse_id" in self.model_fields_set:
             _dict['sql_warehouse_id'] = None
 
+        # set to None if catalog (nullable) is None
+        # and model_fields_set contains the field
+        if self.catalog is None and "catalog" in self.model_fields_set:
+            _dict['catalog'] = None
+
+        # set to None if workgroup (nullable) is None
+        # and model_fields_set contains the field
+        if self.workgroup is None and "workgroup" in self.model_fields_set:
+            _dict['workgroup'] = None
+
         # set to None if aws_region (nullable) is None
         # and model_fields_set contains the field
         if self.aws_region is None and "aws_region" in self.model_fields_set:
@@ -125,6 +137,8 @@ class AwsSecretsManagerCredentialsOut(BaseModel):
             "created_time": obj.get("created_time"),
             "bq_project_id": obj.get("bq_project_id"),
             "sql_warehouse_id": obj.get("sql_warehouse_id"),
+            "catalog": obj.get("catalog"),
+            "workgroup": obj.get("workgroup"),
             "aws_secret": obj.get("aws_secret"),
             "aws_region": obj.get("aws_region"),
             "assumable_role": obj.get("assumable_role"),

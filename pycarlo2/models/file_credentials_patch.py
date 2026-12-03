@@ -26,8 +26,10 @@ class FileCredentialsPatch(BaseModel):
     """ # noqa: E501
     bq_project_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = Field(default=None, description="BigQuery project the connection reads from. Only for a BigQuery connection.")
     sql_warehouse_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = Field(default=None, description="Databricks SQL warehouse the connection runs queries on. Required for a `databricks-sql-warehouse` or `databricks-metastore-sql-warehouse` connection.")
+    catalog: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=256)]] = Field(default=None, description="Data catalog to query, for an `athena` or `presto` connection. Omit it to use the default, `AwsDataCatalog` for Athena.")
+    workgroup: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=256)]] = Field(default=None, description="Athena workgroup to run queries in. Only for an `athena` connection. Omit it to use the `primary` workgroup.")
     file_path: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=1024)]] = Field(default=None, description="Path of the file on the deployment that holds the connection's credentials.")
-    __properties: ClassVar[List[str]] = ["bq_project_id", "sql_warehouse_id", "file_path"]
+    __properties: ClassVar[List[str]] = ["bq_project_id", "sql_warehouse_id", "catalog", "workgroup", "file_path"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,6 +80,16 @@ class FileCredentialsPatch(BaseModel):
         if self.sql_warehouse_id is None and "sql_warehouse_id" in self.model_fields_set:
             _dict['sql_warehouse_id'] = None
 
+        # set to None if catalog (nullable) is None
+        # and model_fields_set contains the field
+        if self.catalog is None and "catalog" in self.model_fields_set:
+            _dict['catalog'] = None
+
+        # set to None if workgroup (nullable) is None
+        # and model_fields_set contains the field
+        if self.workgroup is None and "workgroup" in self.model_fields_set:
+            _dict['workgroup'] = None
+
         # set to None if file_path (nullable) is None
         # and model_fields_set contains the field
         if self.file_path is None and "file_path" in self.model_fields_set:
@@ -97,6 +109,8 @@ class FileCredentialsPatch(BaseModel):
         _obj = cls.model_validate({
             "bq_project_id": obj.get("bq_project_id"),
             "sql_warehouse_id": obj.get("sql_warehouse_id"),
+            "catalog": obj.get("catalog"),
+            "workgroup": obj.get("workgroup"),
             "file_path": obj.get("file_path")
         })
         return _obj

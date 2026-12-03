@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **created_time** | **datetime** | When the credentials were created. | 
 **bq_project_id** | **str** | BigQuery project the connection reads from. Null unless set. | 
 **sql_warehouse_id** | **str** | Databricks SQL warehouse the connection runs queries on. Null unless set. | 
+**catalog** | **str** | Data catalog to query, for an &#x60;athena&#x60; or &#x60;presto&#x60; connection. Null means the default: &#x60;AwsDataCatalog&#x60; for Athena. | 
+**workgroup** | **str** | Athena workgroup to run queries in. Null means the &#x60;primary&#x60; workgroup. | 
 **aws_secret** | **str** | Name or ARN of the AWS Secrets Manager secret holding the connection&#39;s credentials. | 
 **aws_region** | **str** | AWS region of the secret. Null when unset. | 
 **assumable_role** | **str** | ARN of the role the deployment assumes to read the secret. Null when unset. | 

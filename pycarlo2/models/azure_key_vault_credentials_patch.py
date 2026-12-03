@@ -26,10 +26,12 @@ class AzureKeyVaultCredentialsPatch(BaseModel):
     """ # noqa: E501
     bq_project_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = Field(default=None, description="BigQuery project the connection reads from. Only for a BigQuery connection.")
     sql_warehouse_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = Field(default=None, description="Databricks SQL warehouse the connection runs queries on. Required for a `databricks-sql-warehouse` or `databricks-metastore-sql-warehouse` connection.")
+    catalog: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=256)]] = Field(default=None, description="Data catalog to query, for an `athena` or `presto` connection. Omit it to use the default, `AwsDataCatalog` for Athena.")
+    workgroup: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=256)]] = Field(default=None, description="Athena workgroup to run queries in. Only for an `athena` connection. Omit it to use the `primary` workgroup.")
     akv_secret: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = Field(default=None, description="Name of the Azure Key Vault secret holding the connection's credentials.")
     akv_vault_name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = Field(default=None, description="Name of the key vault. Send this, `akv_vault_url`, or both.")
     akv_vault_url: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=2048)]] = Field(default=None, description="URL of the key vault. Send this, `akv_vault_name`, or both.")
-    __properties: ClassVar[List[str]] = ["bq_project_id", "sql_warehouse_id", "akv_secret", "akv_vault_name", "akv_vault_url"]
+    __properties: ClassVar[List[str]] = ["bq_project_id", "sql_warehouse_id", "catalog", "workgroup", "akv_secret", "akv_vault_name", "akv_vault_url"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +82,16 @@ class AzureKeyVaultCredentialsPatch(BaseModel):
         if self.sql_warehouse_id is None and "sql_warehouse_id" in self.model_fields_set:
             _dict['sql_warehouse_id'] = None
 
+        # set to None if catalog (nullable) is None
+        # and model_fields_set contains the field
+        if self.catalog is None and "catalog" in self.model_fields_set:
+            _dict['catalog'] = None
+
+        # set to None if workgroup (nullable) is None
+        # and model_fields_set contains the field
+        if self.workgroup is None and "workgroup" in self.model_fields_set:
+            _dict['workgroup'] = None
+
         # set to None if akv_secret (nullable) is None
         # and model_fields_set contains the field
         if self.akv_secret is None and "akv_secret" in self.model_fields_set:
@@ -109,6 +121,8 @@ class AzureKeyVaultCredentialsPatch(BaseModel):
         _obj = cls.model_validate({
             "bq_project_id": obj.get("bq_project_id"),
             "sql_warehouse_id": obj.get("sql_warehouse_id"),
+            "catalog": obj.get("catalog"),
+            "workgroup": obj.get("workgroup"),
             "akv_secret": obj.get("akv_secret"),
             "akv_vault_name": obj.get("akv_vault_name"),
             "akv_vault_url": obj.get("akv_vault_url")

@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **created_time** | **datetime** | When the credentials were created. | 
 **bq_project_id** | **str** | BigQuery project the connection reads from. Null unless set. | 
 **sql_warehouse_id** | **str** | Databricks SQL warehouse the connection runs queries on. Null unless set. | 
+**catalog** | **str** | Data catalog to query, for an &#x60;athena&#x60; or &#x60;presto&#x60; connection. Null means the default: &#x60;AwsDataCatalog&#x60; for Athena. | 
+**workgroup** | **str** | Athena workgroup to run queries in. Null means the &#x60;primary&#x60; workgroup. | 
 **akv_secret** | **str** | Name of the Azure Key Vault secret holding the connection&#39;s credentials. | 
 **akv_vault_name** | **str** | Name of the key vault. Null when unset. | 
 **akv_vault_url** | **str** | URL of the key vault. Null when unset. | 

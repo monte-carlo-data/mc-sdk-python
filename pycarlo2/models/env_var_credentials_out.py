@@ -29,10 +29,12 @@ class EnvVarCredentialsOut(BaseModel):
     created_time: datetime = Field(description="When the credentials were created.")
     bq_project_id: Optional[StrictStr] = Field(description="BigQuery project the connection reads from. Null unless set.")
     sql_warehouse_id: Optional[StrictStr] = Field(description="Databricks SQL warehouse the connection runs queries on. Null unless set.")
+    catalog: Optional[StrictStr] = Field(description="Data catalog to query, for an `athena` or `presto` connection. Null means the default: `AwsDataCatalog` for Athena.")
+    workgroup: Optional[StrictStr] = Field(description="Athena workgroup to run queries in. Null means the `primary` workgroup.")
     env_var_name: StrictStr = Field(description="Name of the environment variable on the deployment that holds the connection's credentials. Must start with `MCD_`.")
     kms_key_id: Optional[StrictStr] = Field(description="AWS KMS key the value is encrypted with. Null for a value in the clear.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "connection_type", "storage_type", "created_time", "bq_project_id", "sql_warehouse_id", "env_var_name", "kms_key_id"]
+    __properties: ClassVar[List[str]] = ["id", "connection_type", "storage_type", "created_time", "bq_project_id", "sql_warehouse_id", "catalog", "workgroup", "env_var_name", "kms_key_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,6 +92,16 @@ class EnvVarCredentialsOut(BaseModel):
         if self.sql_warehouse_id is None and "sql_warehouse_id" in self.model_fields_set:
             _dict['sql_warehouse_id'] = None
 
+        # set to None if catalog (nullable) is None
+        # and model_fields_set contains the field
+        if self.catalog is None and "catalog" in self.model_fields_set:
+            _dict['catalog'] = None
+
+        # set to None if workgroup (nullable) is None
+        # and model_fields_set contains the field
+        if self.workgroup is None and "workgroup" in self.model_fields_set:
+            _dict['workgroup'] = None
+
         # set to None if kms_key_id (nullable) is None
         # and model_fields_set contains the field
         if self.kms_key_id is None and "kms_key_id" in self.model_fields_set:
@@ -113,6 +125,8 @@ class EnvVarCredentialsOut(BaseModel):
             "created_time": obj.get("created_time"),
             "bq_project_id": obj.get("bq_project_id"),
             "sql_warehouse_id": obj.get("sql_warehouse_id"),
+            "catalog": obj.get("catalog"),
+            "workgroup": obj.get("workgroup"),
             "env_var_name": obj.get("env_var_name"),
             "kms_key_id": obj.get("kms_key_id")
         })

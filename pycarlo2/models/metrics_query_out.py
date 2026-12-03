@@ -24,13 +24,14 @@ class MetricsQueryOut(BaseModel):
     columns: List[StrictStr] = Field(description="The `group_by` names, then the `metrics` names, in request order.")
     rows: List[List[Any]] = Field(description="One list of values per row, in `columns` order. Metric values are numbers or null.")
     data_as_of: Optional[datetime] = Field(description="The time the data in this answer reflects. The data is refreshed periodically, not in real time, so later changes are not in it. Null when there is no data to answer from.")
+    next_data_as_of: Optional[datetime] = Field(description="When the next refresh of the data starts. Its data is available a while after that. In the past when a refresh runs late. Null when it is not known.")
     truncated: StrictBool = Field(description="True when more rows matched than `limit`. Add filters, narrow the time range or group by fewer dimensions. Raise `limit` only up to 10,000.")
     limit: StrictInt = Field(description="The most rows this answer could hold, as asked for.")
     rows_returned: StrictInt = Field(description="The number of rows in `rows`.")
     total_rows: Optional[StrictInt] = Field(description="The number of rows the query matched, which is more than `rows_returned` when `truncated`. Null when it is not known. Use it instead of counting `rows`.")
     warnings: List[StrictStr] = Field(description="Short notes on how to read the answer, such as how to narrow a truncated one. Empty when there is nothing to note.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["columns", "rows", "data_as_of", "truncated", "limit", "rows_returned", "total_rows", "warnings"]
+    __properties: ClassVar[List[str]] = ["columns", "rows", "data_as_of", "next_data_as_of", "truncated", "limit", "rows_returned", "total_rows", "warnings"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,6 +84,11 @@ class MetricsQueryOut(BaseModel):
         if self.data_as_of is None and "data_as_of" in self.model_fields_set:
             _dict['data_as_of'] = None
 
+        # set to None if next_data_as_of (nullable) is None
+        # and model_fields_set contains the field
+        if self.next_data_as_of is None and "next_data_as_of" in self.model_fields_set:
+            _dict['next_data_as_of'] = None
+
         # set to None if total_rows (nullable) is None
         # and model_fields_set contains the field
         if self.total_rows is None and "total_rows" in self.model_fields_set:
@@ -103,6 +109,7 @@ class MetricsQueryOut(BaseModel):
             "columns": obj.get("columns"),
             "rows": obj.get("rows"),
             "data_as_of": obj.get("data_as_of"),
+            "next_data_as_of": obj.get("next_data_as_of"),
             "truncated": obj.get("truncated"),
             "limit": obj.get("limit"),
             "rows_returned": obj.get("rows_returned"),

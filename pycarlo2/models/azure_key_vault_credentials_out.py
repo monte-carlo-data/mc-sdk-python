@@ -29,11 +29,13 @@ class AzureKeyVaultCredentialsOut(BaseModel):
     created_time: datetime = Field(description="When the credentials were created.")
     bq_project_id: Optional[StrictStr] = Field(description="BigQuery project the connection reads from. Null unless set.")
     sql_warehouse_id: Optional[StrictStr] = Field(description="Databricks SQL warehouse the connection runs queries on. Null unless set.")
+    catalog: Optional[StrictStr] = Field(description="Data catalog to query, for an `athena` or `presto` connection. Null means the default: `AwsDataCatalog` for Athena.")
+    workgroup: Optional[StrictStr] = Field(description="Athena workgroup to run queries in. Null means the `primary` workgroup.")
     akv_secret: StrictStr = Field(description="Name of the Azure Key Vault secret holding the connection's credentials.")
     akv_vault_name: Optional[StrictStr] = Field(description="Name of the key vault. Null when unset.")
     akv_vault_url: Optional[StrictStr] = Field(description="URL of the key vault. Null when unset.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "connection_type", "storage_type", "created_time", "bq_project_id", "sql_warehouse_id", "akv_secret", "akv_vault_name", "akv_vault_url"]
+    __properties: ClassVar[List[str]] = ["id", "connection_type", "storage_type", "created_time", "bq_project_id", "sql_warehouse_id", "catalog", "workgroup", "akv_secret", "akv_vault_name", "akv_vault_url"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +93,16 @@ class AzureKeyVaultCredentialsOut(BaseModel):
         if self.sql_warehouse_id is None and "sql_warehouse_id" in self.model_fields_set:
             _dict['sql_warehouse_id'] = None
 
+        # set to None if catalog (nullable) is None
+        # and model_fields_set contains the field
+        if self.catalog is None and "catalog" in self.model_fields_set:
+            _dict['catalog'] = None
+
+        # set to None if workgroup (nullable) is None
+        # and model_fields_set contains the field
+        if self.workgroup is None and "workgroup" in self.model_fields_set:
+            _dict['workgroup'] = None
+
         # set to None if akv_vault_name (nullable) is None
         # and model_fields_set contains the field
         if self.akv_vault_name is None and "akv_vault_name" in self.model_fields_set:
@@ -119,6 +131,8 @@ class AzureKeyVaultCredentialsOut(BaseModel):
             "created_time": obj.get("created_time"),
             "bq_project_id": obj.get("bq_project_id"),
             "sql_warehouse_id": obj.get("sql_warehouse_id"),
+            "catalog": obj.get("catalog"),
+            "workgroup": obj.get("workgroup"),
             "akv_secret": obj.get("akv_secret"),
             "akv_vault_name": obj.get("akv_vault_name"),
             "akv_vault_url": obj.get("akv_vault_url")

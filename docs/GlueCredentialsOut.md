@@ -1,6 +1,6 @@
 # GlueCredentialsOut
 
-The role Monte Carlo assumes to read your Glue catalog. Glue needs no secret.
+How Monte Carlo reads your Glue catalog: a role it assumes, or the collection agent's own AWS role. Glue needs no secret.
 
 ## Properties
 
@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **created_time** | **datetime** | When the credentials were created. | 
 **assumable_role** | **str** | ARN of the IAM role in your AWS account that the deployment assumes. Null unless set. | 
 **external_id** | **str** | External id your role&#39;s trust policy requires, if it requires one. It is not the deployment&#39;s &#x60;aws_external_id&#x60;. Null unless set. | 
+**auth_type** | [**AwsAuthType**](AwsAuthType.md) | How the deployment authenticates to AWS. &#x60;iam_assume_role&#x60;, the default, assumes &#x60;assumable_role&#x60;. &#x60;iam&#x60; uses the collection agent&#39;s own AWS role, and needs a deployment with an AWS collection agent. | 
 **aws_region** | **str** | AWS region to call. Null means the deployment&#39;s own region. | 
 **ssl_ca_data** | **str** | PEM text of a CA certificate to check the AWS endpoint&#39;s certificate against. Null unless set. | 
 

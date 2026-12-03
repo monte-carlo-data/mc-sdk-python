@@ -1,9 +1,9 @@
 {
-  "api_codegen_commit": "8048dbc99196b0c7f99bb9236f1e4ff4482ec6c9",
-  "api_codegen_run_id": 47116034534,
-  "generated_at": "2026-12-03T13:28:53Z",
+  "api_codegen_commit": "56c397ae63b1a741411e94ecac03904fe0366931",
+  "api_codegen_run_id": 47122718445,
+  "generated_at": "2026-12-03T14:05:56Z",
   "generator_version": "7.23.0",
-  "monolith_commit": "d3b1073d484ac96c5d3834ca68b49f62d348f666",
-  "monolith_run_id": 47115095500,
-  "exported_at": "2026-12-03T13:24:29Z"
+  "monolith_commit": "e0b6d0637249e7530e92cd7f1f71bf3e48dfbe52",
+  "monolith_run_id": 47121666135,
+  "exported_at": "2026-12-03T14:01:27Z"
 }

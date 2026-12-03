@@ -26,6 +26,7 @@ from pycarlo2.models.audit_log_object_ref_out import AuditLogObjectRefOut
 from pycarlo2.models.audit_log_outcome import AuditLogOutcome
 from pycarlo2.models.auth_headers_credentials_in import AuthHeadersCredentialsIn
 from pycarlo2.models.authentication_type import AuthenticationType
+from pycarlo2.models.aws_auth_type import AwsAuthType
 from pycarlo2.models.aws_collection_agent_in import AwsCollectionAgentIn
 from pycarlo2.models.aws_collection_agent_out import AwsCollectionAgentOut
 from pycarlo2.models.aws_collection_agent_patch import AwsCollectionAgentPatch

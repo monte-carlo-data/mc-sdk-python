@@ -14,6 +14,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
+from pycarlo2.models.aws_auth_type import AwsAuthType
 from pycarlo2.models.credentials_storage_type import CredentialsStorageType
 from typing import Optional, Set
 from typing_extensions import Self
@@ -21,7 +22,8 @@ from pydantic_core import to_jsonable_python
 
 class GlueCredentialsOut(BaseModel):
     """
-    The role Monte Carlo assumes to read your Glue catalog. Glue needs no secret.
+    How Monte Carlo reads your Glue catalog: a role it assumes, or the collection agent's
+    own AWS role. Glue needs no secret.
     """ # noqa: E501
     id: UUID = Field(description="Unique identifier of the credentials.")
     connection_type: StrictStr = Field(description="The connection type the credentials are for, such as `snowflake`. Fixed once created.")
@@ -29,10 +31,11 @@ class GlueCredentialsOut(BaseModel):
     created_time: datetime = Field(description="When the credentials were created.")
     assumable_role: Optional[StrictStr] = Field(description="ARN of the IAM role in your AWS account that the deployment assumes. Null unless set.")
     external_id: Optional[StrictStr] = Field(description="External id your role's trust policy requires, if it requires one. It is not the deployment's `aws_external_id`. Null unless set.")
+    auth_type: AwsAuthType = Field(description="How the deployment authenticates to AWS. `iam_assume_role`, the default, assumes `assumable_role`. `iam` uses the collection agent's own AWS role, and needs a deployment with an AWS collection agent.")
     aws_region: Optional[StrictStr] = Field(description="AWS region to call. Null means the deployment's own region.")
     ssl_ca_data: Optional[StrictStr] = Field(description="PEM text of a CA certificate to check the AWS endpoint's certificate against. Null unless set.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "connection_type", "storage_type", "created_time", "assumable_role", "external_id", "aws_region", "ssl_ca_data"]
+    __properties: ClassVar[List[str]] = ["id", "connection_type", "storage_type", "created_time", "assumable_role", "external_id", "auth_type", "aws_region", "ssl_ca_data"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -118,6 +121,7 @@ class GlueCredentialsOut(BaseModel):
             "created_time": obj.get("created_time"),
             "assumable_role": obj.get("assumable_role"),
             "external_id": obj.get("external_id"),
+            "auth_type": obj.get("auth_type"),
             "aws_region": obj.get("aws_region"),
             "ssl_ca_data": obj.get("ssl_ca_data")
         })

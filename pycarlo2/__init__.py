@@ -330,6 +330,7 @@ __all__ = [
     "PrestoCredentialsOut",
     "PrestoCredentialsPatch",
     "ProblemOut",
+    "RedshiftAuthType",
     "RedshiftCredentialsChangeValidateIn",
     "RedshiftCredentialsIn",
     "RedshiftCredentialsOut",
@@ -732,6 +733,7 @@ from pycarlo2.models.presto_credentials_in import PrestoCredentialsIn as PrestoC
 from pycarlo2.models.presto_credentials_out import PrestoCredentialsOut as PrestoCredentialsOut
 from pycarlo2.models.presto_credentials_patch import PrestoCredentialsPatch as PrestoCredentialsPatch
 from pycarlo2.models.problem_out import ProblemOut as ProblemOut
+from pycarlo2.models.redshift_auth_type import RedshiftAuthType as RedshiftAuthType
 from pycarlo2.models.redshift_credentials_change_validate_in import RedshiftCredentialsChangeValidateIn as RedshiftCredentialsChangeValidateIn
 from pycarlo2.models.redshift_credentials_in import RedshiftCredentialsIn as RedshiftCredentialsIn
 from pycarlo2.models.redshift_credentials_out import RedshiftCredentialsOut as RedshiftCredentialsOut

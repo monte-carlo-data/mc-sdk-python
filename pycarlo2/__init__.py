@@ -14,6 +14,7 @@ __all__ = [
     "AccountAnalyticsApi",
     "AuditLogApi",
     "BiContainersApi",
+    "CodeRepositoriesApi",
     "CollectionAgentsApi",
     "CollectionDataStoresApi",
     "ConnectionTypesApi",
@@ -91,6 +92,12 @@ __all__ = [
     "AzureDedicatedSqlPoolCredentialsOut",
     "AzureDedicatedSqlPoolCredentialsPatch",
     "AzureDedicatedSqlPoolCredentialsValidateIn",
+    "AzureDevopsAvailableRepositoriesOut",
+    "AzureDevopsAvailableRepositoryOut",
+    "AzureDevopsCodeRepositoryIntegrationIn",
+    "AzureDevopsCodeRepositoryIntegrationPatch",
+    "AzureDevopsCodeRepositorySettingsOut",
+    "AzureDevopsCodeRepositorySettingsPatch",
     "AzureKeyVaultCredentialsChangeValidateIn",
     "AzureKeyVaultCredentialsIn",
     "AzureKeyVaultCredentialsOut",
@@ -110,6 +117,10 @@ __all__ = [
     "BigQueryCredentialsOut",
     "BigQueryCredentialsPatch",
     "BigQueryCredentialsValidateIn",
+    "BitbucketAvailableRepositoriesOut",
+    "BitbucketAvailableRepositoryOut",
+    "BitbucketCodeRepositorySettingsOut",
+    "BitbucketCodeRepositorySettingsPatch",
     "CatalogDimensionType",
     "CatalogItemOut",
     "CatalogMetricFormat",
@@ -119,6 +130,10 @@ __all__ = [
     "ClickHouseCredentialsOut",
     "ClickHouseCredentialsPatch",
     "ClickHouseCredentialsValidateIn",
+    "CodeRepositoryIntegrationOut",
+    "CodeRepositoryIntegrationPatch",
+    "CodeRepositoryIntegrationStatus",
+    "CodeRepositoryProvider",
     "CollectionAgentCredentialOut",
     "CollectionAgentDetailOut",
     "CollectionAgentOut",
@@ -222,6 +237,13 @@ __all__ = [
     "GenericCollectionAgentTokenCreatedOut",
     "GenericCollectionAgentTokenIn",
     "GenericCollectionAgentTokenOut",
+    "GithubCodeRepositoryInstallUrlOut",
+    "GithubCodeRepositorySettingsOut",
+    "GithubCodeRepositorySettingsPatch",
+    "GitlabAvailableProjectOut",
+    "GitlabAvailableProjectsOut",
+    "GitlabCodeRepositorySettingsOut",
+    "GitlabCodeRepositorySettingsPatch",
     "GlueCredentialsChangeValidateIn",
     "GlueCredentialsIn",
     "GlueCredentialsOut",
@@ -416,6 +438,7 @@ __all__ = [
 from pycarlo2.api.account_analytics_api import AccountAnalyticsApi as AccountAnalyticsApi
 from pycarlo2.api.audit_log_api import AuditLogApi as AuditLogApi
 from pycarlo2.api.bi_containers_api import BiContainersApi as BiContainersApi
+from pycarlo2.api.code_repositories_api import CodeRepositoriesApi as CodeRepositoriesApi
 from pycarlo2.api.collection_agents_api import CollectionAgentsApi as CollectionAgentsApi
 from pycarlo2.api.collection_data_stores_api import CollectionDataStoresApi as CollectionDataStoresApi
 from pycarlo2.api.connection_types_api import ConnectionTypesApi as ConnectionTypesApi
@@ -494,6 +517,12 @@ from pycarlo2.models.azure_dedicated_sql_pool_credentials_in import AzureDedicat
 from pycarlo2.models.azure_dedicated_sql_pool_credentials_out import AzureDedicatedSqlPoolCredentialsOut as AzureDedicatedSqlPoolCredentialsOut
 from pycarlo2.models.azure_dedicated_sql_pool_credentials_patch import AzureDedicatedSqlPoolCredentialsPatch as AzureDedicatedSqlPoolCredentialsPatch
 from pycarlo2.models.azure_dedicated_sql_pool_credentials_validate_in import AzureDedicatedSqlPoolCredentialsValidateIn as AzureDedicatedSqlPoolCredentialsValidateIn
+from pycarlo2.models.azure_devops_available_repositories_out import AzureDevopsAvailableRepositoriesOut as AzureDevopsAvailableRepositoriesOut
+from pycarlo2.models.azure_devops_available_repository_out import AzureDevopsAvailableRepositoryOut as AzureDevopsAvailableRepositoryOut
+from pycarlo2.models.azure_devops_code_repository_integration_in import AzureDevopsCodeRepositoryIntegrationIn as AzureDevopsCodeRepositoryIntegrationIn
+from pycarlo2.models.azure_devops_code_repository_integration_patch import AzureDevopsCodeRepositoryIntegrationPatch as AzureDevopsCodeRepositoryIntegrationPatch
+from pycarlo2.models.azure_devops_code_repository_settings_out import AzureDevopsCodeRepositorySettingsOut as AzureDevopsCodeRepositorySettingsOut
+from pycarlo2.models.azure_devops_code_repository_settings_patch import AzureDevopsCodeRepositorySettingsPatch as AzureDevopsCodeRepositorySettingsPatch
 from pycarlo2.models.azure_key_vault_credentials_change_validate_in import AzureKeyVaultCredentialsChangeValidateIn as AzureKeyVaultCredentialsChangeValidateIn
 from pycarlo2.models.azure_key_vault_credentials_in import AzureKeyVaultCredentialsIn as AzureKeyVaultCredentialsIn
 from pycarlo2.models.azure_key_vault_credentials_out import AzureKeyVaultCredentialsOut as AzureKeyVaultCredentialsOut
@@ -513,6 +542,10 @@ from pycarlo2.models.big_query_credentials_in import BigQueryCredentialsIn as Bi
 from pycarlo2.models.big_query_credentials_out import BigQueryCredentialsOut as BigQueryCredentialsOut
 from pycarlo2.models.big_query_credentials_patch import BigQueryCredentialsPatch as BigQueryCredentialsPatch
 from pycarlo2.models.big_query_credentials_validate_in import BigQueryCredentialsValidateIn as BigQueryCredentialsValidateIn
+from pycarlo2.models.bitbucket_available_repositories_out import BitbucketAvailableRepositoriesOut as BitbucketAvailableRepositoriesOut
+from pycarlo2.models.bitbucket_available_repository_out import BitbucketAvailableRepositoryOut as BitbucketAvailableRepositoryOut
+from pycarlo2.models.bitbucket_code_repository_settings_out import BitbucketCodeRepositorySettingsOut as BitbucketCodeRepositorySettingsOut
+from pycarlo2.models.bitbucket_code_repository_settings_patch import BitbucketCodeRepositorySettingsPatch as BitbucketCodeRepositorySettingsPatch
 from pycarlo2.models.catalog_dimension_type import CatalogDimensionType as CatalogDimensionType
 from pycarlo2.models.catalog_item_out import CatalogItemOut as CatalogItemOut
 from pycarlo2.models.catalog_metric_format import CatalogMetricFormat as CatalogMetricFormat
@@ -522,6 +555,10 @@ from pycarlo2.models.click_house_credentials_in import ClickHouseCredentialsIn a
 from pycarlo2.models.click_house_credentials_out import ClickHouseCredentialsOut as ClickHouseCredentialsOut
 from pycarlo2.models.click_house_credentials_patch import ClickHouseCredentialsPatch as ClickHouseCredentialsPatch
 from pycarlo2.models.click_house_credentials_validate_in import ClickHouseCredentialsValidateIn as ClickHouseCredentialsValidateIn
+from pycarlo2.models.code_repository_integration_out import CodeRepositoryIntegrationOut as CodeRepositoryIntegrationOut
+from pycarlo2.models.code_repository_integration_patch import CodeRepositoryIntegrationPatch as CodeRepositoryIntegrationPatch
+from pycarlo2.models.code_repository_integration_status import CodeRepositoryIntegrationStatus as CodeRepositoryIntegrationStatus
+from pycarlo2.models.code_repository_provider import CodeRepositoryProvider as CodeRepositoryProvider
 from pycarlo2.models.collection_agent_credential_out import CollectionAgentCredentialOut as CollectionAgentCredentialOut
 from pycarlo2.models.collection_agent_detail_out import CollectionAgentDetailOut as CollectionAgentDetailOut
 from pycarlo2.models.collection_agent_out import CollectionAgentOut as CollectionAgentOut
@@ -625,6 +662,13 @@ from pycarlo2.models.generic_collection_agent_patch import GenericCollectionAgen
 from pycarlo2.models.generic_collection_agent_token_created_out import GenericCollectionAgentTokenCreatedOut as GenericCollectionAgentTokenCreatedOut
 from pycarlo2.models.generic_collection_agent_token_in import GenericCollectionAgentTokenIn as GenericCollectionAgentTokenIn
 from pycarlo2.models.generic_collection_agent_token_out import GenericCollectionAgentTokenOut as GenericCollectionAgentTokenOut
+from pycarlo2.models.github_code_repository_install_url_out import GithubCodeRepositoryInstallUrlOut as GithubCodeRepositoryInstallUrlOut
+from pycarlo2.models.github_code_repository_settings_out import GithubCodeRepositorySettingsOut as GithubCodeRepositorySettingsOut
+from pycarlo2.models.github_code_repository_settings_patch import GithubCodeRepositorySettingsPatch as GithubCodeRepositorySettingsPatch
+from pycarlo2.models.gitlab_available_project_out import GitlabAvailableProjectOut as GitlabAvailableProjectOut
+from pycarlo2.models.gitlab_available_projects_out import GitlabAvailableProjectsOut as GitlabAvailableProjectsOut
+from pycarlo2.models.gitlab_code_repository_settings_out import GitlabCodeRepositorySettingsOut as GitlabCodeRepositorySettingsOut
+from pycarlo2.models.gitlab_code_repository_settings_patch import GitlabCodeRepositorySettingsPatch as GitlabCodeRepositorySettingsPatch
 from pycarlo2.models.glue_credentials_change_validate_in import GlueCredentialsChangeValidateIn as GlueCredentialsChangeValidateIn
 from pycarlo2.models.glue_credentials_in import GlueCredentialsIn as GlueCredentialsIn
 from pycarlo2.models.glue_credentials_out import GlueCredentialsOut as GlueCredentialsOut

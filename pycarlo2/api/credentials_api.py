@@ -5972,6 +5972,11 @@ class CredentialsApi:
         Monte Carlo keeps the password and returns everything else. Create the credentials first,
         then create a connection that references them. Nothing is checked against Redshift here.
         
+        `auth_type` picks how Monte Carlo signs in. `password`, the default, takes `user` and
+        `password`. `iam` uses the collection agent's own AWS role, and a connection on a deployment
+        without an AWS collection agent is refused. `iam_assume_role` assumes `assumable_role`
+        first. Neither IAM mode takes a password, and `user` is optional with both.
+        
         Send `ssl_ca_data` to check the server against your own CA, or `ssl_disabled` to connect
         without TLS. The two cannot be combined. An account holds a limited number of credentials;
         past that the create is refused.
@@ -27641,9 +27646,13 @@ class CredentialsApi:
         Change Redshift credentials in place.
         
         Every connection using the credentials picks up the change. Send only the fields to
-        change: a field left out is unchanged, an `ssl_*` field set to null is cleared, and
+        change: a field left out is unchanged, an `ssl_*` or IAM field set to null is cleared, and
         `password` set to null is unchanged. Sending an empty body returns the credentials as they
         are.
+        
+        Changing `auth_type` removes the old mode's fields the change does not send. Moving to
+        `iam` is refused while a connection using the credentials runs on a deployment without an
+        AWS collection agent.
 
         :param credentials_id: Id of the credentials, as returned when they are created or listed. (required)
         :type credentials_id: UUID

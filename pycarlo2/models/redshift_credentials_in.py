@@ -10,9 +10,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
 from typing import Any, ClassVar, Dict, Optional
 from typing_extensions import Annotated
+from pycarlo2.models.redshift_auth_type import RedshiftAuthType
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -20,18 +21,79 @@ from pydantic_core import to_jsonable_python
 class RedshiftCredentialsIn(BaseModel):
     """
     What to create Redshift credentials with.
+    
+    With `password`, the default, send `user` and `password`. With `iam` or `iam_assume_role`,
+    send no password: Redshift issues temporary credentials.
     """ # noqa: E501
     host: Annotated[str, Field(min_length=1, strict=True, max_length=255)] = Field(description="Hostname of the database endpoint.")
     port: Annotated[int, Field(le=65535, strict=True, ge=1)] = Field(description="Port the database listens on.")
-    user: Annotated[str, Field(min_length=1, strict=True, max_length=200)] = Field(description="Database user Monte Carlo logs in as.")
-    password: Annotated[str, Field(min_length=1, strict=True, max_length=1024)] = Field(description="Password of the database user. Stored by Monte Carlo and never returned.")
+    user: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = Field(default=None, description="Database user Monte Carlo signs in as. Required with `password`. Optional with `iam` and `iam_assume_role`: without one, Monte Carlo signs in as the IAM identity.")
+    password: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=1024)]] = Field(default=None, description="Password of the database user. Required with `password`, and refused otherwise. Stored by Monte Carlo and never returned.")
     ssl_ca_data: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=65536)]] = Field(default=None, description="PEM text of the CA certificate the server's certificate is checked against.")
     ssl_disabled: Optional[StrictBool] = Field(default=None, description="Connect without TLS.")
     ssl_verify_cert: Optional[StrictBool] = Field(default=None, description="Check the server's certificate against the CA.")
     ssl_verify_identity: Optional[StrictBool] = Field(default=None, description="Check the certificate and that it names the host.")
     ssl_skip_cert_verification: Optional[StrictBool] = Field(default=None, description="Encrypt the connection without checking the server's certificate.")
     db_name: Annotated[str, Field(min_length=1, strict=True, max_length=200)] = Field(description="Redshift database to connect to.")
-    __properties: ClassVar[List[str]] = ["host", "port", "user", "password", "ssl_ca_data", "ssl_disabled", "ssl_verify_cert", "ssl_verify_identity", "ssl_skip_cert_verification", "db_name"]
+    auth_type: Optional[RedshiftAuthType] = Field(default=None, description="How Monte Carlo signs in. `password` uses `user` and `password`. `iam` uses the collection agent's own AWS role, and needs a deployment with an AWS collection agent. `iam_assume_role` assumes `assumable_role` first. Omit it for `password`.")
+    assumable_role: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=2048)]] = Field(default=None, description="ARN of the IAM role in your AWS account to assume. Required with `iam_assume_role`, and refused with `password` and `iam`.")
+    external_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=1224)]] = Field(default=None, description="External id your role's trust policy requires, if it requires one. Only with `iam_assume_role`, and refused with `password` and `iam`.")
+    aws_region: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=64)]] = Field(default=None, description="AWS region of the cluster or workgroup, for an IAM mode. Omit it to derive it from `host`. Refused with `password`.")
+    cluster_identifier: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=64)]] = Field(default=None, description="Provisioned cluster identifier, for an IAM mode. Omit it to derive it from `host`. Cannot be combined with `workgroup_name`. Refused with `password`.")
+    workgroup_name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=64)]] = Field(default=None, description="Redshift Serverless workgroup name, for an IAM mode. Omit it to derive it from `host`. Cannot be combined with `cluster_identifier`. Refused with `password`.")
+    __properties: ClassVar[List[str]] = ["host", "port", "user", "password", "ssl_ca_data", "ssl_disabled", "ssl_verify_cert", "ssl_verify_identity", "ssl_skip_cert_verification", "db_name", "auth_type", "assumable_role", "external_id", "aws_region", "cluster_identifier", "workgroup_name"]
+
+    @field_validator('assumable_role')
+    def assumable_role_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not isinstance(value, str):
+            value = str(value)
+
+        if not re.match(r"^arn:(aws[a-zA-Z-]*)?:iam::\d{12}:role\/.+$", value):
+            raise ValueError(r"must validate the regular expression /^arn:(aws[a-zA-Z-]*)?:iam::\d{12}:role\/.+$/")
+        return value
+
+    @field_validator('aws_region')
+    def aws_region_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not isinstance(value, str):
+            value = str(value)
+
+        if not re.match(r"^[a-z]{2,4}(-[a-z]+)+-\d+$", value):
+            raise ValueError(r"must validate the regular expression /^[a-z]{2,4}(-[a-z]+)+-\d+$/")
+        return value
+
+    @field_validator('cluster_identifier')
+    def cluster_identifier_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not isinstance(value, str):
+            value = str(value)
+
+        if not re.match(r"^[a-z0-9][a-z0-9-]{0,63}$", value):
+            raise ValueError(r"must validate the regular expression /^[a-z0-9][a-z0-9-]{0,63}$/")
+        return value
+
+    @field_validator('workgroup_name')
+    def workgroup_name_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not isinstance(value, str):
+            value = str(value)
+
+        if not re.match(r"^[a-z0-9][a-z0-9-]{0,63}$", value):
+            raise ValueError(r"must validate the regular expression /^[a-z0-9][a-z0-9-]{0,63}$/")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -72,6 +134,16 @@ class RedshiftCredentialsIn(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if user (nullable) is None
+        # and model_fields_set contains the field
+        if self.user is None and "user" in self.model_fields_set:
+            _dict['user'] = None
+
+        # set to None if password (nullable) is None
+        # and model_fields_set contains the field
+        if self.password is None and "password" in self.model_fields_set:
+            _dict['password'] = None
+
         # set to None if ssl_ca_data (nullable) is None
         # and model_fields_set contains the field
         if self.ssl_ca_data is None and "ssl_ca_data" in self.model_fields_set:
@@ -97,6 +169,36 @@ class RedshiftCredentialsIn(BaseModel):
         if self.ssl_skip_cert_verification is None and "ssl_skip_cert_verification" in self.model_fields_set:
             _dict['ssl_skip_cert_verification'] = None
 
+        # set to None if auth_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.auth_type is None and "auth_type" in self.model_fields_set:
+            _dict['auth_type'] = None
+
+        # set to None if assumable_role (nullable) is None
+        # and model_fields_set contains the field
+        if self.assumable_role is None and "assumable_role" in self.model_fields_set:
+            _dict['assumable_role'] = None
+
+        # set to None if external_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.external_id is None and "external_id" in self.model_fields_set:
+            _dict['external_id'] = None
+
+        # set to None if aws_region (nullable) is None
+        # and model_fields_set contains the field
+        if self.aws_region is None and "aws_region" in self.model_fields_set:
+            _dict['aws_region'] = None
+
+        # set to None if cluster_identifier (nullable) is None
+        # and model_fields_set contains the field
+        if self.cluster_identifier is None and "cluster_identifier" in self.model_fields_set:
+            _dict['cluster_identifier'] = None
+
+        # set to None if workgroup_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.workgroup_name is None and "workgroup_name" in self.model_fields_set:
+            _dict['workgroup_name'] = None
+
         return _dict
 
     @classmethod
@@ -118,7 +220,13 @@ class RedshiftCredentialsIn(BaseModel):
             "ssl_verify_cert": obj.get("ssl_verify_cert"),
             "ssl_verify_identity": obj.get("ssl_verify_identity"),
             "ssl_skip_cert_verification": obj.get("ssl_skip_cert_verification"),
-            "db_name": obj.get("db_name")
+            "db_name": obj.get("db_name"),
+            "auth_type": obj.get("auth_type"),
+            "assumable_role": obj.get("assumable_role"),
+            "external_id": obj.get("external_id"),
+            "aws_region": obj.get("aws_region"),
+            "cluster_identifier": obj.get("cluster_identifier"),
+            "workgroup_name": obj.get("workgroup_name")
         })
         return _obj
 

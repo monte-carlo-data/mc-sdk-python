@@ -302,6 +302,7 @@ docs/PrestoCredentialsIn.md
 docs/PrestoCredentialsOut.md
 docs/PrestoCredentialsPatch.md
 docs/ProblemOut.md
+docs/RedshiftAuthType.md
 docs/RedshiftCredentialsChangeValidateIn.md
 docs/RedshiftCredentialsIn.md
 docs/RedshiftCredentialsOut.md
@@ -698,6 +699,7 @@ pycarlo2/models/presto_credentials_in.py
 pycarlo2/models/presto_credentials_out.py
 pycarlo2/models/presto_credentials_patch.py
 pycarlo2/models/problem_out.py
+pycarlo2/models/redshift_auth_type.py
 pycarlo2/models/redshift_credentials_change_validate_in.py
 pycarlo2/models/redshift_credentials_in.py
 pycarlo2/models/redshift_credentials_out.py

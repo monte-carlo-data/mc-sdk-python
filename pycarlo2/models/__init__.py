@@ -297,6 +297,7 @@ from pycarlo2.models.presto_credentials_in import PrestoCredentialsIn
 from pycarlo2.models.presto_credentials_out import PrestoCredentialsOut
 from pycarlo2.models.presto_credentials_patch import PrestoCredentialsPatch
 from pycarlo2.models.problem_out import ProblemOut
+from pycarlo2.models.redshift_auth_type import RedshiftAuthType
 from pycarlo2.models.redshift_credentials_change_validate_in import RedshiftCredentialsChangeValidateIn
 from pycarlo2.models.redshift_credentials_in import RedshiftCredentialsIn
 from pycarlo2.models.redshift_credentials_out import RedshiftCredentialsOut

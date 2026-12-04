@@ -15,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, Strict
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from pycarlo2.models.credentials_storage_type import CredentialsStorageType
+from pycarlo2.models.redshift_auth_type import RedshiftAuthType
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,14 +31,20 @@ class RedshiftCredentialsOut(BaseModel):
     host: StrictStr = Field(description="Hostname of the database endpoint.")
     port: StrictInt = Field(description="Port the database listens on.")
     db_name: StrictStr = Field(description="Redshift database to connect to.")
-    user: StrictStr = Field(description="Database user Monte Carlo logs in as.")
+    user: Optional[StrictStr] = Field(description="Database user Monte Carlo signs in as. Required with `password`. Optional with `iam` and `iam_assume_role`: without one, Monte Carlo signs in as the IAM identity. Null when none is set.")
     ssl_ca_data: Optional[StrictStr] = Field(description="PEM text of the CA certificate the server's certificate is checked against. Null when none is set.")
     ssl_disabled: Optional[StrictBool] = Field(description="Connect without TLS. Null when unset.")
     ssl_verify_cert: Optional[StrictBool] = Field(description="Check the server's certificate against the CA. Null when unset.")
     ssl_verify_identity: Optional[StrictBool] = Field(description="Check the certificate and that it names the host. Null when unset.")
     ssl_skip_cert_verification: Optional[StrictBool] = Field(description="Encrypt the connection without checking the server's certificate. Null when unset.")
+    auth_type: RedshiftAuthType = Field(description="How Monte Carlo signs in. `password` uses `user` and `password`. `iam` uses the collection agent's own AWS role, and needs a deployment with an AWS collection agent. `iam_assume_role` assumes `assumable_role` first.")
+    assumable_role: Optional[StrictStr] = Field(description="ARN of the IAM role in your AWS account to assume. Required with `iam_assume_role`, and refused with `password` and `iam`. Null unless set.")
+    external_id: Optional[StrictStr] = Field(description="External id your role's trust policy requires, if it requires one. Only with `iam_assume_role`, and refused with `password` and `iam`. Null unless set.")
+    aws_region: Optional[StrictStr] = Field(description="AWS region of the cluster or workgroup, for an IAM mode. Omit it to derive it from `host`. Null unless set.")
+    cluster_identifier: Optional[StrictStr] = Field(description="Provisioned cluster identifier, for an IAM mode. Omit it to derive it from `host`. Cannot be combined with `workgroup_name`. Null unless set.")
+    workgroup_name: Optional[StrictStr] = Field(description="Redshift Serverless workgroup name, for an IAM mode. Omit it to derive it from `host`. Cannot be combined with `cluster_identifier`. Null unless set.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "connection_type", "storage_type", "created_time", "host", "port", "db_name", "user", "ssl_ca_data", "ssl_disabled", "ssl_verify_cert", "ssl_verify_identity", "ssl_skip_cert_verification"]
+    __properties: ClassVar[List[str]] = ["id", "connection_type", "storage_type", "created_time", "host", "port", "db_name", "user", "ssl_ca_data", "ssl_disabled", "ssl_verify_cert", "ssl_verify_identity", "ssl_skip_cert_verification", "auth_type", "assumable_role", "external_id", "aws_region", "cluster_identifier", "workgroup_name"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,6 +92,11 @@ class RedshiftCredentialsOut(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if user (nullable) is None
+        # and model_fields_set contains the field
+        if self.user is None and "user" in self.model_fields_set:
+            _dict['user'] = None
+
         # set to None if ssl_ca_data (nullable) is None
         # and model_fields_set contains the field
         if self.ssl_ca_data is None and "ssl_ca_data" in self.model_fields_set:
@@ -110,6 +122,31 @@ class RedshiftCredentialsOut(BaseModel):
         if self.ssl_skip_cert_verification is None and "ssl_skip_cert_verification" in self.model_fields_set:
             _dict['ssl_skip_cert_verification'] = None
 
+        # set to None if assumable_role (nullable) is None
+        # and model_fields_set contains the field
+        if self.assumable_role is None and "assumable_role" in self.model_fields_set:
+            _dict['assumable_role'] = None
+
+        # set to None if external_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.external_id is None and "external_id" in self.model_fields_set:
+            _dict['external_id'] = None
+
+        # set to None if aws_region (nullable) is None
+        # and model_fields_set contains the field
+        if self.aws_region is None and "aws_region" in self.model_fields_set:
+            _dict['aws_region'] = None
+
+        # set to None if cluster_identifier (nullable) is None
+        # and model_fields_set contains the field
+        if self.cluster_identifier is None and "cluster_identifier" in self.model_fields_set:
+            _dict['cluster_identifier'] = None
+
+        # set to None if workgroup_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.workgroup_name is None and "workgroup_name" in self.model_fields_set:
+            _dict['workgroup_name'] = None
+
         return _dict
 
     @classmethod
@@ -134,7 +171,13 @@ class RedshiftCredentialsOut(BaseModel):
             "ssl_disabled": obj.get("ssl_disabled"),
             "ssl_verify_cert": obj.get("ssl_verify_cert"),
             "ssl_verify_identity": obj.get("ssl_verify_identity"),
-            "ssl_skip_cert_verification": obj.get("ssl_skip_cert_verification")
+            "ssl_skip_cert_verification": obj.get("ssl_skip_cert_verification"),
+            "auth_type": obj.get("auth_type"),
+            "assumable_role": obj.get("assumable_role"),
+            "external_id": obj.get("external_id"),
+            "aws_region": obj.get("aws_region"),
+            "cluster_identifier": obj.get("cluster_identifier"),
+            "workgroup_name": obj.get("workgroup_name")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

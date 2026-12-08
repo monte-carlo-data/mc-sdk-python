@@ -22,12 +22,13 @@ class RedshiftCredentialsPatch(BaseModel):
     """
     A change to existing Redshift credentials.
     
-    A field left out is unchanged. An `ssl_*` field or an IAM field set to null is cleared.
-    `password` set to null is unchanged. `user` can be cleared only with an IAM mode. `host`,
-    `port` and `db_name` cannot be cleared. Changing `auth_type` removes the fields of the old
-    mode that the change does not send: the password when moving to an IAM mode, and the role
-    and IAM fields when moving back to `password`. Sending an empty body returns the credentials
-    as they are.
+    A field left out is unchanged. An `ssl_*` field, or an IAM field other than `assumable_role`,
+    set to null is cleared. `password` set to null is unchanged. `user` can be cleared only with
+    an IAM mode, and `assumable_role` only when the mode does not need it. `host`, `port` and
+    `db_name` cannot be cleared. Changing `auth_type` removes the fields of the old mode that
+    the change does not send: the password when moving to an IAM mode, and the role and IAM
+    fields when moving back to `password`. Sending an empty body returns the credentials as they
+    are.
     """ # noqa: E501
     host: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = Field(default=None, description="Hostname of the database endpoint. Changing it requires sending the credentials' secrets again.")
     port: Optional[Annotated[int, Field(le=65535, strict=True, ge=1)]] = Field(default=None, description="Port the database listens on.")

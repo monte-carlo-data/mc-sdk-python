@@ -1,6 +1,6 @@
 # RedshiftCredentialsPatch
 
-A change to existing Redshift credentials.  A field left out is unchanged. An `ssl_*` field or an IAM field set to null is cleared. `password` set to null is unchanged. `user` can be cleared only with an IAM mode. `host`, `port` and `db_name` cannot be cleared. Changing `auth_type` removes the fields of the old mode that the change does not send: the password when moving to an IAM mode, and the role and IAM fields when moving back to `password`. Sending an empty body returns the credentials as they are.
+A change to existing Redshift credentials.  A field left out is unchanged. An `ssl_*` field, or an IAM field other than `assumable_role`, set to null is cleared. `password` set to null is unchanged. `user` can be cleared only with an IAM mode, and `assumable_role` only when the mode does not need it. `host`, `port` and `db_name` cannot be cleared. Changing `auth_type` removes the fields of the old mode that the change does not send: the password when moving to an IAM mode, and the role and IAM fields when moving back to `password`. Sending an empty body returns the credentials as they are.
 
 ## Properties
 

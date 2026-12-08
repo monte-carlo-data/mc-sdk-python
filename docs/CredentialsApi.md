@@ -16572,9 +16572,9 @@ Update Redshift credentials
 Change Redshift credentials in place.
 
 Every connection using the credentials picks up the change. Send only the fields to
-change: a field left out is unchanged, an `ssl_*` or IAM field set to null is cleared, and
-`password` set to null is unchanged. Sending an empty body returns the credentials as they
-are.
+change: a field left out is unchanged, and `password` set to null is unchanged. An `ssl_*`
+field, or an IAM field other than `assumable_role`, set to null is cleared. Sending an empty
+body returns the credentials as they are.
 
 Changing `auth_type` removes the old mode's fields the change does not send. Moving to
 `iam` is refused while a connection using the credentials runs on a deployment without an

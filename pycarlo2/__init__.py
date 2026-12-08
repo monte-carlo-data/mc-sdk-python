@@ -358,6 +358,11 @@ __all__ = [
     "RedshiftCredentialsOut",
     "RedshiftCredentialsPatch",
     "RedshiftCredentialsValidateIn",
+    "RedshiftIamAuthType",
+    "RedshiftIamCredentialsChangeValidateIn",
+    "RedshiftIamCredentialsIn",
+    "RedshiftIamCredentialsPatch",
+    "RedshiftIamCredentialsValidateIn",
     "RunStatus",
     "RuntimePlatform",
     "S3CredentialsIn",
@@ -783,6 +788,11 @@ from pycarlo2.models.redshift_credentials_in import RedshiftCredentialsIn as Red
 from pycarlo2.models.redshift_credentials_out import RedshiftCredentialsOut as RedshiftCredentialsOut
 from pycarlo2.models.redshift_credentials_patch import RedshiftCredentialsPatch as RedshiftCredentialsPatch
 from pycarlo2.models.redshift_credentials_validate_in import RedshiftCredentialsValidateIn as RedshiftCredentialsValidateIn
+from pycarlo2.models.redshift_iam_auth_type import RedshiftIamAuthType as RedshiftIamAuthType
+from pycarlo2.models.redshift_iam_credentials_change_validate_in import RedshiftIamCredentialsChangeValidateIn as RedshiftIamCredentialsChangeValidateIn
+from pycarlo2.models.redshift_iam_credentials_in import RedshiftIamCredentialsIn as RedshiftIamCredentialsIn
+from pycarlo2.models.redshift_iam_credentials_patch import RedshiftIamCredentialsPatch as RedshiftIamCredentialsPatch
+from pycarlo2.models.redshift_iam_credentials_validate_in import RedshiftIamCredentialsValidateIn as RedshiftIamCredentialsValidateIn
 from pycarlo2.models.run_status import RunStatus as RunStatus
 from pycarlo2.models.runtime_platform import RuntimePlatform as RuntimePlatform
 from pycarlo2.models.s3_credentials_in import S3CredentialsIn as S3CredentialsIn

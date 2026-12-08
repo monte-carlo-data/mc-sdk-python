@@ -41,6 +41,7 @@ Method | HTTP request | Description
 [**create_power_bi_credentials**](CredentialsApi.md#create_power_bi_credentials) | **POST** /api/v2/credentials/power-bi | Create Power BI credentials
 [**create_presto_credentials**](CredentialsApi.md#create_presto_credentials) | **POST** /api/v2/credentials/presto | Create Presto credentials
 [**create_redshift_credentials**](CredentialsApi.md#create_redshift_credentials) | **POST** /api/v2/credentials/redshift | Create Redshift credentials
+[**create_redshift_iam_credentials**](CredentialsApi.md#create_redshift_iam_credentials) | **POST** /api/v2/credentials/redshift/iam | Create Redshift IAM credentials
 [**create_s3_credentials**](CredentialsApi.md#create_s3_credentials) | **POST** /api/v2/credentials/s3 | Create S3 credentials
 [**create_salesforce_crm_credentials**](CredentialsApi.md#create_salesforce_crm_credentials) | **POST** /api/v2/credentials/salesforce-crm | Create Salesforce CRM credentials
 [**create_salesforce_data_cloud_credentials**](CredentialsApi.md#create_salesforce_data_cloud_credentials) | **POST** /api/v2/credentials/salesforce-data-cloud | Create Salesforce Data Cloud credentials
@@ -188,6 +189,7 @@ Method | HTTP request | Description
 [**update_power_bi_credentials**](CredentialsApi.md#update_power_bi_credentials) | **PATCH** /api/v2/credentials/power-bi/{credentials_id} | Update Power BI credentials
 [**update_presto_credentials**](CredentialsApi.md#update_presto_credentials) | **PATCH** /api/v2/credentials/presto/{credentials_id} | Update Presto credentials
 [**update_redshift_credentials**](CredentialsApi.md#update_redshift_credentials) | **PATCH** /api/v2/credentials/redshift/{credentials_id} | Update Redshift credentials
+[**update_redshift_iam_credentials**](CredentialsApi.md#update_redshift_iam_credentials) | **PATCH** /api/v2/credentials/redshift/iam/{credentials_id} | Update Redshift credentials to an IAM mode
 [**update_s3_credentials**](CredentialsApi.md#update_s3_credentials) | **PATCH** /api/v2/credentials/s3/{credentials_id} | Update S3 credentials
 [**update_salesforce_crm_credentials**](CredentialsApi.md#update_salesforce_crm_credentials) | **PATCH** /api/v2/credentials/salesforce-crm/{credentials_id} | Update Salesforce CRM credentials
 [**update_salesforce_data_cloud_credentials**](CredentialsApi.md#update_salesforce_data_cloud_credentials) | **PATCH** /api/v2/credentials/salesforce-data-cloud/{credentials_id} | Update Salesforce Data Cloud credentials
@@ -263,6 +265,8 @@ Method | HTTP request | Description
 [**validate_power_bi_credentials_change**](CredentialsApi.md#validate_power_bi_credentials_change) | **POST** /api/v2/credentials/power-bi/{credentials_id}/validate | Validate a change to Power BI credentials
 [**validate_redshift_credentials**](CredentialsApi.md#validate_redshift_credentials) | **POST** /api/v2/credentials/redshift/validate | Validate Redshift credentials
 [**validate_redshift_credentials_change**](CredentialsApi.md#validate_redshift_credentials_change) | **POST** /api/v2/credentials/redshift/{credentials_id}/validate | Validate a change to Redshift credentials
+[**validate_redshift_iam_credentials**](CredentialsApi.md#validate_redshift_iam_credentials) | **POST** /api/v2/credentials/redshift/iam/validate | Validate Redshift IAM credentials
+[**validate_redshift_iam_credentials_change**](CredentialsApi.md#validate_redshift_iam_credentials_change) | **POST** /api/v2/credentials/redshift/iam/{credentials_id}/validate | Validate a change of Redshift credentials to an IAM mode
 [**validate_salesforce_crm_credentials**](CredentialsApi.md#validate_salesforce_crm_credentials) | **POST** /api/v2/credentials/salesforce-crm/validate | Validate Salesforce CRM credentials
 [**validate_salesforce_crm_credentials_change**](CredentialsApi.md#validate_salesforce_crm_credentials_change) | **POST** /api/v2/credentials/salesforce-crm/{credentials_id}/validate | Validate a change to Salesforce CRM credentials
 [**validate_salesforce_data_cloud_credentials**](CredentialsApi.md#validate_salesforce_data_cloud_credentials) | **POST** /api/v2/credentials/salesforce-data-cloud/validate | Validate Salesforce Data Cloud credentials
@@ -3673,6 +3677,95 @@ with pycarlo2.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **redshift_credentials_in** | [**RedshiftCredentialsIn**](RedshiftCredentialsIn.md)|  | 
+
+### Return type
+
+[**RedshiftCredentialsOut**](RedshiftCredentialsOut.md)
+
+### Authorization
+
+[GatewayAuth](../README.md#GatewayAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Created |  -  |
+**409** | Conflict |  -  |
+**422** | Unprocessable Entity |  -  |
+**429** | Too Many Requests |  -  |
+**503** | Service Unavailable |  -  |
+**401** | Authentication credentials are missing or invalid. |  -  |
+**403** | The request was authenticated, but the caller is not allowed to perform this operation. Read &#x60;code&#x60; to tell the reasons apart: &#x60;account_frozen&#x60; means the account is paused, rather than that the caller lacks permission. |  -  |
+**500** | An unexpected error prevented the request from being processed. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **create_redshift_iam_credentials**
+> RedshiftCredentialsOut create_redshift_iam_credentials(redshift_iam_credentials_in)
+
+Create Redshift IAM credentials
+
+Store a Redshift login that signs in with IAM.
+
+The same as creating Redshift credentials with `auth_type` `iam` or `iam_assume_role`, with
+no `password` field. Read, change and delete them as any Redshift credentials.
+
+### Example
+
+* Bearer Authentication (GatewayAuth):
+
+```python
+import pycarlo2
+from pycarlo2.models.redshift_credentials_out import RedshiftCredentialsOut
+from pycarlo2.models.redshift_iam_credentials_in import RedshiftIamCredentialsIn
+from pycarlo2.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost
+# See configuration.py for a list of all supported configuration parameters.
+configuration = pycarlo2.Configuration(
+    host = "http://localhost"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: GatewayAuth
+configuration = pycarlo2.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with pycarlo2.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = pycarlo2.CredentialsApi(api_client)
+    redshift_iam_credentials_in = pycarlo2.RedshiftIamCredentialsIn() # RedshiftIamCredentialsIn | 
+
+    try:
+        # Create Redshift IAM credentials
+        api_response = api_instance.create_redshift_iam_credentials(redshift_iam_credentials_in)
+        print("The response of CredentialsApi->create_redshift_iam_credentials:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CredentialsApi->create_redshift_iam_credentials: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **redshift_iam_credentials_in** | [**RedshiftIamCredentialsIn**](RedshiftIamCredentialsIn.md)|  | 
 
 ### Return type
 
@@ -16562,6 +16655,101 @@ Name | Type | Description  | Notes
 **422** | Unprocessable Entity |  -  |
 **429** | Too Many Requests |  -  |
 **503** | Service Unavailable |  -  |
+**409** | Conflict |  -  |
+**401** | Authentication credentials are missing or invalid. |  -  |
+**403** | The request was authenticated, but the caller is not allowed to perform this operation. Read &#x60;code&#x60; to tell the reasons apart: &#x60;account_frozen&#x60; means the account is paused, rather than that the caller lacks permission. |  -  |
+**500** | An unexpected error prevented the request from being processed. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **update_redshift_iam_credentials**
+> RedshiftCredentialsOut update_redshift_iam_credentials(credentials_id, redshift_iam_credentials_patch)
+
+Update Redshift credentials to an IAM mode
+
+Change Redshift credentials in place, leaving them on an IAM mode.
+
+Every connection using the credentials picks up the change. Credentials that sign in with
+a password are refused with 409: create IAM credentials and point the connection at them
+instead. Moving to `iam` is refused while a connection using the credentials runs on a
+deployment without an AWS collection agent.
+
+### Example
+
+* Bearer Authentication (GatewayAuth):
+
+```python
+import pycarlo2
+from pycarlo2.models.redshift_credentials_out import RedshiftCredentialsOut
+from pycarlo2.models.redshift_iam_credentials_patch import RedshiftIamCredentialsPatch
+from pycarlo2.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost
+# See configuration.py for a list of all supported configuration parameters.
+configuration = pycarlo2.Configuration(
+    host = "http://localhost"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: GatewayAuth
+configuration = pycarlo2.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with pycarlo2.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = pycarlo2.CredentialsApi(api_client)
+    credentials_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Id of the credentials, as returned when they are created or listed.
+    redshift_iam_credentials_patch = pycarlo2.RedshiftIamCredentialsPatch() # RedshiftIamCredentialsPatch | 
+
+    try:
+        # Update Redshift credentials to an IAM mode
+        api_response = api_instance.update_redshift_iam_credentials(credentials_id, redshift_iam_credentials_patch)
+        print("The response of CredentialsApi->update_redshift_iam_credentials:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CredentialsApi->update_redshift_iam_credentials: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **credentials_id** | **UUID**| Id of the credentials, as returned when they are created or listed. | 
+ **redshift_iam_credentials_patch** | [**RedshiftIamCredentialsPatch**](RedshiftIamCredentialsPatch.md)|  | 
+
+### Return type
+
+[**RedshiftCredentialsOut**](RedshiftCredentialsOut.md)
+
+### Authorization
+
+[GatewayAuth](../README.md#GatewayAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**404** | Not Found |  -  |
+**422** | Unprocessable Entity |  -  |
+**429** | Too Many Requests |  -  |
+**503** | Service Unavailable |  -  |
+**409** | Conflict |  -  |
 **401** | Authentication credentials are missing or invalid. |  -  |
 **403** | The request was authenticated, but the caller is not allowed to perform this operation. Read &#x60;code&#x60; to tell the reasons apart: &#x60;account_frozen&#x60; means the account is paused, rather than that the caller lacks permission. |  -  |
 **500** | An unexpected error prevented the request from being processed. |  -  |
@@ -23700,6 +23888,198 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **credentials_id** | **UUID**| Id of the credentials, as returned when they are created or listed. | 
  **redshift_credentials_change_validate_in** | [**RedshiftCredentialsChangeValidateIn**](RedshiftCredentialsChangeValidateIn.md)|  | 
+
+### Return type
+
+[**ValidationRunOut**](ValidationRunOut.md)
+
+### Authorization
+
+[GatewayAuth](../README.md#GatewayAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted |  -  |
+**404** | Not Found |  -  |
+**409** | Conflict |  -  |
+**422** | Unprocessable Entity |  -  |
+**429** | Too Many Requests |  -  |
+**503** | Service Unavailable |  -  |
+**401** | Authentication credentials are missing or invalid. |  -  |
+**403** | The request was authenticated, but the caller is not allowed to perform this operation. Read &#x60;code&#x60; to tell the reasons apart: &#x60;account_frozen&#x60; means the account is paused, rather than that the caller lacks permission. |  -  |
+**500** | An unexpected error prevented the request from being processed. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **validate_redshift_iam_credentials**
+> ValidationRunOut validate_redshift_iam_credentials(redshift_iam_credentials_validate_in)
+
+Validate Redshift IAM credentials
+
+Check a candidate Redshift IAM login against Redshift.
+
+No credentials are created. Send the values you would create the credentials with, and a
+deployment to run them from, and the checks run against your Redshift database.
+
+The response is the run as it starts, and `Location` names where to read it. Poll that
+until the run's status is `completed`; each validation carries its own verdict.
+
+### Example
+
+* Bearer Authentication (GatewayAuth):
+
+```python
+import pycarlo2
+from pycarlo2.models.redshift_iam_credentials_validate_in import RedshiftIamCredentialsValidateIn
+from pycarlo2.models.validation_run_out import ValidationRunOut
+from pycarlo2.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost
+# See configuration.py for a list of all supported configuration parameters.
+configuration = pycarlo2.Configuration(
+    host = "http://localhost"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: GatewayAuth
+configuration = pycarlo2.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with pycarlo2.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = pycarlo2.CredentialsApi(api_client)
+    redshift_iam_credentials_validate_in = pycarlo2.RedshiftIamCredentialsValidateIn() # RedshiftIamCredentialsValidateIn | 
+
+    try:
+        # Validate Redshift IAM credentials
+        api_response = api_instance.validate_redshift_iam_credentials(redshift_iam_credentials_validate_in)
+        print("The response of CredentialsApi->validate_redshift_iam_credentials:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CredentialsApi->validate_redshift_iam_credentials: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **redshift_iam_credentials_validate_in** | [**RedshiftIamCredentialsValidateIn**](RedshiftIamCredentialsValidateIn.md)|  | 
+
+### Return type
+
+[**ValidationRunOut**](ValidationRunOut.md)
+
+### Authorization
+
+[GatewayAuth](../README.md#GatewayAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted |  -  |
+**404** | Not Found |  -  |
+**409** | Conflict |  -  |
+**422** | Unprocessable Entity |  -  |
+**429** | Too Many Requests |  -  |
+**503** | Service Unavailable |  -  |
+**401** | Authentication credentials are missing or invalid. |  -  |
+**403** | The request was authenticated, but the caller is not allowed to perform this operation. Read &#x60;code&#x60; to tell the reasons apart: &#x60;account_frozen&#x60; means the account is paused, rather than that the caller lacks permission. |  -  |
+**500** | An unexpected error prevented the request from being processed. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **validate_redshift_iam_credentials_change**
+> ValidationRunOut validate_redshift_iam_credentials_change(credentials_id, redshift_iam_credentials_change_validate_in)
+
+Validate a change of Redshift credentials to an IAM mode
+
+Check a change of Redshift credentials to an IAM mode before making it.
+
+Send the fields you would update the credentials with, and a deployment to run them from.
+The change is applied to a copy of the stored credentials, and the checks run against
+that copy. The credentials and the connections using them are left as they are.
+
+An id that does not exist, belongs to another account, or names credentials of another
+kind returns 404.
+
+The response is the run as it starts, and `Location` names where to read it. Poll that
+until the run's status is `completed`; each validation carries its own verdict.
+
+### Example
+
+* Bearer Authentication (GatewayAuth):
+
+```python
+import pycarlo2
+from pycarlo2.models.redshift_iam_credentials_change_validate_in import RedshiftIamCredentialsChangeValidateIn
+from pycarlo2.models.validation_run_out import ValidationRunOut
+from pycarlo2.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost
+# See configuration.py for a list of all supported configuration parameters.
+configuration = pycarlo2.Configuration(
+    host = "http://localhost"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: GatewayAuth
+configuration = pycarlo2.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with pycarlo2.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = pycarlo2.CredentialsApi(api_client)
+    credentials_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Id of the credentials, as returned when they are created or listed.
+    redshift_iam_credentials_change_validate_in = pycarlo2.RedshiftIamCredentialsChangeValidateIn() # RedshiftIamCredentialsChangeValidateIn | 
+
+    try:
+        # Validate a change of Redshift credentials to an IAM mode
+        api_response = api_instance.validate_redshift_iam_credentials_change(credentials_id, redshift_iam_credentials_change_validate_in)
+        print("The response of CredentialsApi->validate_redshift_iam_credentials_change:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CredentialsApi->validate_redshift_iam_credentials_change: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **credentials_id** | **UUID**| Id of the credentials, as returned when they are created or listed. | 
+ **redshift_iam_credentials_change_validate_in** | [**RedshiftIamCredentialsChangeValidateIn**](RedshiftIamCredentialsChangeValidateIn.md)|  | 
 
 ### Return type
 

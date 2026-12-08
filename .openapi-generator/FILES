@@ -330,6 +330,11 @@ docs/RedshiftCredentialsIn.md
 docs/RedshiftCredentialsOut.md
 docs/RedshiftCredentialsPatch.md
 docs/RedshiftCredentialsValidateIn.md
+docs/RedshiftIamAuthType.md
+docs/RedshiftIamCredentialsChangeValidateIn.md
+docs/RedshiftIamCredentialsIn.md
+docs/RedshiftIamCredentialsPatch.md
+docs/RedshiftIamCredentialsValidateIn.md
 docs/RunStatus.md
 docs/RuntimePlatform.md
 docs/S3CredentialsIn.md
@@ -749,6 +754,11 @@ pycarlo2/models/redshift_credentials_in.py
 pycarlo2/models/redshift_credentials_out.py
 pycarlo2/models/redshift_credentials_patch.py
 pycarlo2/models/redshift_credentials_validate_in.py
+pycarlo2/models/redshift_iam_auth_type.py
+pycarlo2/models/redshift_iam_credentials_change_validate_in.py
+pycarlo2/models/redshift_iam_credentials_in.py
+pycarlo2/models/redshift_iam_credentials_patch.py
+pycarlo2/models/redshift_iam_credentials_validate_in.py
 pycarlo2/models/run_status.py
 pycarlo2/models/runtime_platform.py
 pycarlo2/models/s3_credentials_in.py

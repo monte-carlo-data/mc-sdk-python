@@ -25,6 +25,7 @@ __all__ = [
     "EtlContainersApi",
     "HostingApi",
     "IntegrationKeysApi",
+    "NotificationsApi",
     "UsersApi",
     "ValidationsApi",
     "WarehousesApi",
@@ -98,6 +99,14 @@ __all__ = [
     "AzureDevopsCodeRepositoryIntegrationPatch",
     "AzureDevopsCodeRepositorySettingsOut",
     "AzureDevopsCodeRepositorySettingsPatch",
+    "AzureDevopsNotificationIntegrationIn",
+    "AzureDevopsNotificationIntegrationOut",
+    "AzureDevopsNotificationIntegrationPatch",
+    "AzureDevopsNotificationIntegrationValidateIn",
+    "AzureDevopsProjectOut",
+    "AzureDevopsProjectsOut",
+    "AzureDevopsWorkItemTypeOut",
+    "AzureDevopsWorkItemTypesOut",
     "AzureKeyVaultCredentialsChangeValidateIn",
     "AzureKeyVaultCredentialsIn",
     "AzureKeyVaultCredentialsOut",
@@ -146,6 +155,7 @@ __all__ = [
     "ConnectionPatch",
     "ConnectionTypeOut",
     "CredentialType",
+    "CredentialsCheckCode",
     "CredentialsDetailOut",
     "CredentialsStorageType",
     "CredentialsSummaryOut",
@@ -164,6 +174,12 @@ __all__ = [
     "DatabricksSqlWarehouseCredentialsOut",
     "DatabricksSqlWarehouseCredentialsPatch",
     "DatabricksSqlWarehouseCredentialsValidateIn",
+    "DatadogIncidentTypeOut",
+    "DatadogIncidentTypesOut",
+    "DatadogNotificationIntegrationIn",
+    "DatadogNotificationIntegrationOut",
+    "DatadogNotificationIntegrationPatch",
+    "DatadogNotificationIntegrationValidateIn",
     "Db2CredentialsChangeValidateIn",
     "Db2CredentialsIn",
     "Db2CredentialsOut",
@@ -276,6 +292,15 @@ __all__ = [
     "InstanceRegion",
     "IntegrationKeyOut",
     "IntegrationKeyScope",
+    "JiraAuthType",
+    "JiraIssueTypeOut",
+    "JiraIssueTypesOut",
+    "JiraNotificationIntegrationIn",
+    "JiraNotificationIntegrationOut",
+    "JiraNotificationIntegrationPatch",
+    "JiraNotificationIntegrationValidateIn",
+    "JiraProjectOut",
+    "JiraProjectsOut",
     "LookerCredentialsChangeValidateIn",
     "LookerCredentialsIn",
     "LookerCredentialsOut",
@@ -306,6 +331,10 @@ __all__ = [
     "MotherDuckCredentialsOut",
     "MotherDuckCredentialsPatch",
     "MotherDuckCredentialsValidateIn",
+    "MsTeamsChannelOut",
+    "MsTeamsChannelsOut",
+    "MsTeamsNotificationIntegrationInstallUrlOut",
+    "MsTeamsNotificationIntegrationOut",
     "MulesoftCredentialsChangeValidateIn",
     "MulesoftCredentialsIn",
     "MulesoftCredentialsOut",
@@ -319,10 +348,19 @@ __all__ = [
     "MySqlCredentialsValidateIn",
     "NewBiContainerType",
     "NewEtlContainerType",
+    "NotificationIntegrationKind",
+    "NotificationIntegrationOut",
+    "NotificationIntegrationStatus",
+    "NotificationIntegrationValidationOut",
     "OAuthGrantType",
     "OpenTelemetryKeyCreatedOut",
     "OpenTelemetryKeyIn",
     "OpenTelemetryKeyOut",
+    "OpsgenieNotificationIntegrationIn",
+    "OpsgenieNotificationIntegrationOut",
+    "OpsgenieNotificationIntegrationPatch",
+    "OpsgenieNotificationIntegrationValidateIn",
+    "OpsgenieRegion",
     "OracleCredentialsChangeValidateIn",
     "OracleCredentialsIn",
     "OracleCredentialsOut",
@@ -332,6 +370,10 @@ __all__ = [
     "PagedConnectionOut",
     "PagedCredentialsSummaryOut",
     "PagedWarehouseOut",
+    "PagerDutyNotificationIntegrationIn",
+    "PagerDutyNotificationIntegrationOut",
+    "PagerDutyNotificationIntegrationPatch",
+    "PagerDutyNotificationIntegrationValidateIn",
     "PineconeCredentialsChangeValidateIn",
     "PineconeCredentialsIn",
     "PineconeCredentialsOut",
@@ -385,7 +427,20 @@ __all__ = [
     "SapHanaCredentialsOut",
     "SapHanaCredentialsPatch",
     "SapHanaCredentialsValidateIn",
+    "ServiceNowAuthType",
+    "ServiceNowIncidentFieldOut",
+    "ServiceNowIncidentFieldsOut",
+    "ServiceNowNotificationIntegrationIn",
+    "ServiceNowNotificationIntegrationOut",
+    "ServiceNowNotificationIntegrationPatch",
+    "ServiceNowNotificationIntegrationValidateIn",
     "ServicePrincipalCredentialsIn",
+    "SlackChannelOut",
+    "SlackChannelsOut",
+    "SlackNotificationIntegrationInstallUrlOut",
+    "SlackNotificationIntegrationOut",
+    "SlackNotificationSettingsOut",
+    "SlackNotificationSettingsPatch",
     "SnowflakeCredentialsChangeValidateIn",
     "SnowflakeCredentialsIn",
     "SnowflakeCredentialsOut",
@@ -437,6 +492,10 @@ __all__ = [
     "WarehouseOut",
     "WarehousePatch",
     "WarehouseType",
+    "WebexNotificationIntegrationIn",
+    "WebexNotificationIntegrationOut",
+    "WebexNotificationIntegrationPatch",
+    "WebexNotificationIntegrationValidateIn",
 ]
 
 # import apis into sdk package
@@ -454,6 +513,7 @@ from pycarlo2.api.deployments_api import DeploymentsApi as DeploymentsApi
 from pycarlo2.api.etl_containers_api import EtlContainersApi as EtlContainersApi
 from pycarlo2.api.hosting_api import HostingApi as HostingApi
 from pycarlo2.api.integration_keys_api import IntegrationKeysApi as IntegrationKeysApi
+from pycarlo2.api.notifications_api import NotificationsApi as NotificationsApi
 from pycarlo2.api.users_api import UsersApi as UsersApi
 from pycarlo2.api.validations_api import ValidationsApi as ValidationsApi
 from pycarlo2.api.warehouses_api import WarehousesApi as WarehousesApi
@@ -528,6 +588,14 @@ from pycarlo2.models.azure_devops_code_repository_integration_in import AzureDev
 from pycarlo2.models.azure_devops_code_repository_integration_patch import AzureDevopsCodeRepositoryIntegrationPatch as AzureDevopsCodeRepositoryIntegrationPatch
 from pycarlo2.models.azure_devops_code_repository_settings_out import AzureDevopsCodeRepositorySettingsOut as AzureDevopsCodeRepositorySettingsOut
 from pycarlo2.models.azure_devops_code_repository_settings_patch import AzureDevopsCodeRepositorySettingsPatch as AzureDevopsCodeRepositorySettingsPatch
+from pycarlo2.models.azure_devops_notification_integration_in import AzureDevopsNotificationIntegrationIn as AzureDevopsNotificationIntegrationIn
+from pycarlo2.models.azure_devops_notification_integration_out import AzureDevopsNotificationIntegrationOut as AzureDevopsNotificationIntegrationOut
+from pycarlo2.models.azure_devops_notification_integration_patch import AzureDevopsNotificationIntegrationPatch as AzureDevopsNotificationIntegrationPatch
+from pycarlo2.models.azure_devops_notification_integration_validate_in import AzureDevopsNotificationIntegrationValidateIn as AzureDevopsNotificationIntegrationValidateIn
+from pycarlo2.models.azure_devops_project_out import AzureDevopsProjectOut as AzureDevopsProjectOut
+from pycarlo2.models.azure_devops_projects_out import AzureDevopsProjectsOut as AzureDevopsProjectsOut
+from pycarlo2.models.azure_devops_work_item_type_out import AzureDevopsWorkItemTypeOut as AzureDevopsWorkItemTypeOut
+from pycarlo2.models.azure_devops_work_item_types_out import AzureDevopsWorkItemTypesOut as AzureDevopsWorkItemTypesOut
 from pycarlo2.models.azure_key_vault_credentials_change_validate_in import AzureKeyVaultCredentialsChangeValidateIn as AzureKeyVaultCredentialsChangeValidateIn
 from pycarlo2.models.azure_key_vault_credentials_in import AzureKeyVaultCredentialsIn as AzureKeyVaultCredentialsIn
 from pycarlo2.models.azure_key_vault_credentials_out import AzureKeyVaultCredentialsOut as AzureKeyVaultCredentialsOut
@@ -576,6 +644,7 @@ from pycarlo2.models.connection_parent import ConnectionParent as ConnectionPare
 from pycarlo2.models.connection_patch import ConnectionPatch as ConnectionPatch
 from pycarlo2.models.connection_type_out import ConnectionTypeOut as ConnectionTypeOut
 from pycarlo2.models.credential_type import CredentialType as CredentialType
+from pycarlo2.models.credentials_check_code import CredentialsCheckCode as CredentialsCheckCode
 from pycarlo2.models.credentials_detail_out import CredentialsDetailOut as CredentialsDetailOut
 from pycarlo2.models.credentials_storage_type import CredentialsStorageType as CredentialsStorageType
 from pycarlo2.models.credentials_summary_out import CredentialsSummaryOut as CredentialsSummaryOut
@@ -594,6 +663,12 @@ from pycarlo2.models.databricks_sql_warehouse_credentials_in import DatabricksSq
 from pycarlo2.models.databricks_sql_warehouse_credentials_out import DatabricksSqlWarehouseCredentialsOut as DatabricksSqlWarehouseCredentialsOut
 from pycarlo2.models.databricks_sql_warehouse_credentials_patch import DatabricksSqlWarehouseCredentialsPatch as DatabricksSqlWarehouseCredentialsPatch
 from pycarlo2.models.databricks_sql_warehouse_credentials_validate_in import DatabricksSqlWarehouseCredentialsValidateIn as DatabricksSqlWarehouseCredentialsValidateIn
+from pycarlo2.models.datadog_incident_type_out import DatadogIncidentTypeOut as DatadogIncidentTypeOut
+from pycarlo2.models.datadog_incident_types_out import DatadogIncidentTypesOut as DatadogIncidentTypesOut
+from pycarlo2.models.datadog_notification_integration_in import DatadogNotificationIntegrationIn as DatadogNotificationIntegrationIn
+from pycarlo2.models.datadog_notification_integration_out import DatadogNotificationIntegrationOut as DatadogNotificationIntegrationOut
+from pycarlo2.models.datadog_notification_integration_patch import DatadogNotificationIntegrationPatch as DatadogNotificationIntegrationPatch
+from pycarlo2.models.datadog_notification_integration_validate_in import DatadogNotificationIntegrationValidateIn as DatadogNotificationIntegrationValidateIn
 from pycarlo2.models.db2_credentials_change_validate_in import Db2CredentialsChangeValidateIn as Db2CredentialsChangeValidateIn
 from pycarlo2.models.db2_credentials_in import Db2CredentialsIn as Db2CredentialsIn
 from pycarlo2.models.db2_credentials_out import Db2CredentialsOut as Db2CredentialsOut
@@ -706,6 +781,15 @@ from pycarlo2.models.input import Input as Input
 from pycarlo2.models.instance_region import InstanceRegion as InstanceRegion
 from pycarlo2.models.integration_key_out import IntegrationKeyOut as IntegrationKeyOut
 from pycarlo2.models.integration_key_scope import IntegrationKeyScope as IntegrationKeyScope
+from pycarlo2.models.jira_auth_type import JiraAuthType as JiraAuthType
+from pycarlo2.models.jira_issue_type_out import JiraIssueTypeOut as JiraIssueTypeOut
+from pycarlo2.models.jira_issue_types_out import JiraIssueTypesOut as JiraIssueTypesOut
+from pycarlo2.models.jira_notification_integration_in import JiraNotificationIntegrationIn as JiraNotificationIntegrationIn
+from pycarlo2.models.jira_notification_integration_out import JiraNotificationIntegrationOut as JiraNotificationIntegrationOut
+from pycarlo2.models.jira_notification_integration_patch import JiraNotificationIntegrationPatch as JiraNotificationIntegrationPatch
+from pycarlo2.models.jira_notification_integration_validate_in import JiraNotificationIntegrationValidateIn as JiraNotificationIntegrationValidateIn
+from pycarlo2.models.jira_project_out import JiraProjectOut as JiraProjectOut
+from pycarlo2.models.jira_projects_out import JiraProjectsOut as JiraProjectsOut
 from pycarlo2.models.looker_credentials_change_validate_in import LookerCredentialsChangeValidateIn as LookerCredentialsChangeValidateIn
 from pycarlo2.models.looker_credentials_in import LookerCredentialsIn as LookerCredentialsIn
 from pycarlo2.models.looker_credentials_out import LookerCredentialsOut as LookerCredentialsOut
@@ -736,6 +820,10 @@ from pycarlo2.models.mother_duck_credentials_in import MotherDuckCredentialsIn a
 from pycarlo2.models.mother_duck_credentials_out import MotherDuckCredentialsOut as MotherDuckCredentialsOut
 from pycarlo2.models.mother_duck_credentials_patch import MotherDuckCredentialsPatch as MotherDuckCredentialsPatch
 from pycarlo2.models.mother_duck_credentials_validate_in import MotherDuckCredentialsValidateIn as MotherDuckCredentialsValidateIn
+from pycarlo2.models.ms_teams_channel_out import MsTeamsChannelOut as MsTeamsChannelOut
+from pycarlo2.models.ms_teams_channels_out import MsTeamsChannelsOut as MsTeamsChannelsOut
+from pycarlo2.models.ms_teams_notification_integration_install_url_out import MsTeamsNotificationIntegrationInstallUrlOut as MsTeamsNotificationIntegrationInstallUrlOut
+from pycarlo2.models.ms_teams_notification_integration_out import MsTeamsNotificationIntegrationOut as MsTeamsNotificationIntegrationOut
 from pycarlo2.models.mulesoft_credentials_change_validate_in import MulesoftCredentialsChangeValidateIn as MulesoftCredentialsChangeValidateIn
 from pycarlo2.models.mulesoft_credentials_in import MulesoftCredentialsIn as MulesoftCredentialsIn
 from pycarlo2.models.mulesoft_credentials_out import MulesoftCredentialsOut as MulesoftCredentialsOut
@@ -749,10 +837,19 @@ from pycarlo2.models.my_sql_credentials_patch import MySqlCredentialsPatch as My
 from pycarlo2.models.my_sql_credentials_validate_in import MySqlCredentialsValidateIn as MySqlCredentialsValidateIn
 from pycarlo2.models.new_bi_container_type import NewBiContainerType as NewBiContainerType
 from pycarlo2.models.new_etl_container_type import NewEtlContainerType as NewEtlContainerType
+from pycarlo2.models.notification_integration_kind import NotificationIntegrationKind as NotificationIntegrationKind
+from pycarlo2.models.notification_integration_out import NotificationIntegrationOut as NotificationIntegrationOut
+from pycarlo2.models.notification_integration_status import NotificationIntegrationStatus as NotificationIntegrationStatus
+from pycarlo2.models.notification_integration_validation_out import NotificationIntegrationValidationOut as NotificationIntegrationValidationOut
 from pycarlo2.models.o_auth_grant_type import OAuthGrantType as OAuthGrantType
 from pycarlo2.models.open_telemetry_key_created_out import OpenTelemetryKeyCreatedOut as OpenTelemetryKeyCreatedOut
 from pycarlo2.models.open_telemetry_key_in import OpenTelemetryKeyIn as OpenTelemetryKeyIn
 from pycarlo2.models.open_telemetry_key_out import OpenTelemetryKeyOut as OpenTelemetryKeyOut
+from pycarlo2.models.opsgenie_notification_integration_in import OpsgenieNotificationIntegrationIn as OpsgenieNotificationIntegrationIn
+from pycarlo2.models.opsgenie_notification_integration_out import OpsgenieNotificationIntegrationOut as OpsgenieNotificationIntegrationOut
+from pycarlo2.models.opsgenie_notification_integration_patch import OpsgenieNotificationIntegrationPatch as OpsgenieNotificationIntegrationPatch
+from pycarlo2.models.opsgenie_notification_integration_validate_in import OpsgenieNotificationIntegrationValidateIn as OpsgenieNotificationIntegrationValidateIn
+from pycarlo2.models.opsgenie_region import OpsgenieRegion as OpsgenieRegion
 from pycarlo2.models.oracle_credentials_change_validate_in import OracleCredentialsChangeValidateIn as OracleCredentialsChangeValidateIn
 from pycarlo2.models.oracle_credentials_in import OracleCredentialsIn as OracleCredentialsIn
 from pycarlo2.models.oracle_credentials_out import OracleCredentialsOut as OracleCredentialsOut
@@ -762,6 +859,10 @@ from pycarlo2.models.paged_audit_log_entry_out import PagedAuditLogEntryOut as P
 from pycarlo2.models.paged_connection_out import PagedConnectionOut as PagedConnectionOut
 from pycarlo2.models.paged_credentials_summary_out import PagedCredentialsSummaryOut as PagedCredentialsSummaryOut
 from pycarlo2.models.paged_warehouse_out import PagedWarehouseOut as PagedWarehouseOut
+from pycarlo2.models.pager_duty_notification_integration_in import PagerDutyNotificationIntegrationIn as PagerDutyNotificationIntegrationIn
+from pycarlo2.models.pager_duty_notification_integration_out import PagerDutyNotificationIntegrationOut as PagerDutyNotificationIntegrationOut
+from pycarlo2.models.pager_duty_notification_integration_patch import PagerDutyNotificationIntegrationPatch as PagerDutyNotificationIntegrationPatch
+from pycarlo2.models.pager_duty_notification_integration_validate_in import PagerDutyNotificationIntegrationValidateIn as PagerDutyNotificationIntegrationValidateIn
 from pycarlo2.models.pinecone_credentials_change_validate_in import PineconeCredentialsChangeValidateIn as PineconeCredentialsChangeValidateIn
 from pycarlo2.models.pinecone_credentials_in import PineconeCredentialsIn as PineconeCredentialsIn
 from pycarlo2.models.pinecone_credentials_out import PineconeCredentialsOut as PineconeCredentialsOut
@@ -815,7 +916,20 @@ from pycarlo2.models.sap_hana_credentials_in import SapHanaCredentialsIn as SapH
 from pycarlo2.models.sap_hana_credentials_out import SapHanaCredentialsOut as SapHanaCredentialsOut
 from pycarlo2.models.sap_hana_credentials_patch import SapHanaCredentialsPatch as SapHanaCredentialsPatch
 from pycarlo2.models.sap_hana_credentials_validate_in import SapHanaCredentialsValidateIn as SapHanaCredentialsValidateIn
+from pycarlo2.models.service_now_auth_type import ServiceNowAuthType as ServiceNowAuthType
+from pycarlo2.models.service_now_incident_field_out import ServiceNowIncidentFieldOut as ServiceNowIncidentFieldOut
+from pycarlo2.models.service_now_incident_fields_out import ServiceNowIncidentFieldsOut as ServiceNowIncidentFieldsOut
+from pycarlo2.models.service_now_notification_integration_in import ServiceNowNotificationIntegrationIn as ServiceNowNotificationIntegrationIn
+from pycarlo2.models.service_now_notification_integration_out import ServiceNowNotificationIntegrationOut as ServiceNowNotificationIntegrationOut
+from pycarlo2.models.service_now_notification_integration_patch import ServiceNowNotificationIntegrationPatch as ServiceNowNotificationIntegrationPatch
+from pycarlo2.models.service_now_notification_integration_validate_in import ServiceNowNotificationIntegrationValidateIn as ServiceNowNotificationIntegrationValidateIn
 from pycarlo2.models.service_principal_credentials_in import ServicePrincipalCredentialsIn as ServicePrincipalCredentialsIn
+from pycarlo2.models.slack_channel_out import SlackChannelOut as SlackChannelOut
+from pycarlo2.models.slack_channels_out import SlackChannelsOut as SlackChannelsOut
+from pycarlo2.models.slack_notification_integration_install_url_out import SlackNotificationIntegrationInstallUrlOut as SlackNotificationIntegrationInstallUrlOut
+from pycarlo2.models.slack_notification_integration_out import SlackNotificationIntegrationOut as SlackNotificationIntegrationOut
+from pycarlo2.models.slack_notification_settings_out import SlackNotificationSettingsOut as SlackNotificationSettingsOut
+from pycarlo2.models.slack_notification_settings_patch import SlackNotificationSettingsPatch as SlackNotificationSettingsPatch
 from pycarlo2.models.snowflake_credentials_change_validate_in import SnowflakeCredentialsChangeValidateIn as SnowflakeCredentialsChangeValidateIn
 from pycarlo2.models.snowflake_credentials_in import SnowflakeCredentialsIn as SnowflakeCredentialsIn
 from pycarlo2.models.snowflake_credentials_out import SnowflakeCredentialsOut as SnowflakeCredentialsOut
@@ -867,6 +981,10 @@ from pycarlo2.models.warehouse_in import WarehouseIn as WarehouseIn
 from pycarlo2.models.warehouse_out import WarehouseOut as WarehouseOut
 from pycarlo2.models.warehouse_patch import WarehousePatch as WarehousePatch
 from pycarlo2.models.warehouse_type import WarehouseType as WarehouseType
+from pycarlo2.models.webex_notification_integration_in import WebexNotificationIntegrationIn as WebexNotificationIntegrationIn
+from pycarlo2.models.webex_notification_integration_out import WebexNotificationIntegrationOut as WebexNotificationIntegrationOut
+from pycarlo2.models.webex_notification_integration_patch import WebexNotificationIntegrationPatch as WebexNotificationIntegrationPatch
+from pycarlo2.models.webex_notification_integration_validate_in import WebexNotificationIntegrationValidateIn as WebexNotificationIntegrationValidateIn
 
 
 # Hand-written client construction and credentials; auth.py is not generator output.

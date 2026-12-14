@@ -16,6 +16,10 @@ What checking an integration's credentials against its tool found.
 
 * `FORMAT_CHECKED` (value: `'format_checked'`)
 
+* `IP_ALLOWLIST_DENIED` (value: `'ip_allowlist_denied'`)
+
+* `INVALID_URL` (value: `'invalid_url'`)
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

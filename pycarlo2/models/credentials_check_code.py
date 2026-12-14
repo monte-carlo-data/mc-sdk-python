@@ -26,6 +26,8 @@ class CredentialsCheckCode(str, Enum):
     NOT_FOUND = 'not_found'
     REFUSED = 'refused'
     FORMAT_CHECKED = 'format_checked'
+    IP_ALLOWLIST_DENIED = 'ip_allowlist_denied'
+    INVALID_URL = 'invalid_url'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **image_build** | **str** | Build of the image the collection agent is running. Null until Monte Carlo has contacted the agent. | [optional] 
 **image_version** | **str** | Version of the image the collection agent is running. Null until Monte Carlo has contacted the agent. | [optional] 
 **is_remote_upgradeable** | **bool** | Whether Monte Carlo can update the collection agent&#39;s image for you. | 
+**custom_build** | **bool** | Whether the collection agent runs a custom image, built with only some integrations. Monte Carlo cannot update a custom image for you: build a new one and redeploy it. | 
+**custom_build_integrations** | **List[str]** | Integrations the collection agent&#39;s custom image was built with, as the agent reports them. Empty for a full image. | 
 
 ## Example
 

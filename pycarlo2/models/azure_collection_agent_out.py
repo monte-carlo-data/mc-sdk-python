@@ -33,9 +33,11 @@ class AzureCollectionAgentOut(BaseModel):
     image_build: Optional[StrictStr] = Field(default=None, description="Build of the image the collection agent is running. Null until Monte Carlo has contacted the agent.")
     image_version: Optional[StrictStr] = Field(default=None, description="Version of the image the collection agent is running. Null until Monte Carlo has contacted the agent.")
     is_remote_upgradeable: StrictBool = Field(description="Whether Monte Carlo can update the collection agent's image for you.")
+    custom_build: StrictBool = Field(description="Whether the collection agent runs a custom image, built with only some integrations. Monte Carlo cannot update a custom image for you: build a new one and redeploy it.")
+    custom_build_integrations: List[StrictStr] = Field(description="Integrations the collection agent's custom image was built with, as the agent reports them. Empty for a full image.")
     function_app_url: StrictStr = Field(description="URL of the function app Monte Carlo calls. Empty until the agent has been registered.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "name", "deployment_id", "authentication_type", "enabled", "created_time", "last_updated_time", "image_build", "image_version", "is_remote_upgradeable", "function_app_url"]
+    __properties: ClassVar[List[str]] = ["id", "name", "deployment_id", "authentication_type", "enabled", "created_time", "last_updated_time", "image_build", "image_version", "is_remote_upgradeable", "custom_build", "custom_build_integrations", "function_app_url"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -135,6 +137,8 @@ class AzureCollectionAgentOut(BaseModel):
             "image_build": obj.get("image_build"),
             "image_version": obj.get("image_version"),
             "is_remote_upgradeable": obj.get("is_remote_upgradeable"),
+            "custom_build": obj.get("custom_build"),
+            "custom_build_integrations": obj.get("custom_build_integrations"),
             "function_app_url": obj.get("function_app_url")
         })
         # store additional fields in additional_properties

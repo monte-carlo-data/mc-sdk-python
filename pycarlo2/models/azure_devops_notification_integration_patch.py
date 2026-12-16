@@ -78,16 +78,6 @@ class AzureDevopsNotificationIntegrationPatch(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if name (nullable) is None
-        # and model_fields_set contains the field
-        if self.name is None and "name" in self.model_fields_set:
-            _dict['name'] = None
-
-        # set to None if organization (nullable) is None
-        # and model_fields_set contains the field
-        if self.organization is None and "organization" in self.model_fields_set:
-            _dict['organization'] = None
-
         # set to None if personal_access_token (nullable) is None
         # and model_fields_set contains the field
         if self.personal_access_token is None and "personal_access_token" in self.model_fields_set:

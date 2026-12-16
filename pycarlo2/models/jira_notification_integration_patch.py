@@ -72,21 +72,6 @@ class JiraNotificationIntegrationPatch(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if name (nullable) is None
-        # and model_fields_set contains the field
-        if self.name is None and "name" in self.model_fields_set:
-            _dict['name'] = None
-
-        # set to None if server_url (nullable) is None
-        # and model_fields_set contains the field
-        if self.server_url is None and "server_url" in self.model_fields_set:
-            _dict['server_url'] = None
-
-        # set to None if auth_type (nullable) is None
-        # and model_fields_set contains the field
-        if self.auth_type is None and "auth_type" in self.model_fields_set:
-            _dict['auth_type'] = None
-
         # set to None if username (nullable) is None
         # and model_fields_set contains the field
         if self.username is None and "username" in self.model_fields_set:
@@ -101,11 +86,6 @@ class JiraNotificationIntegrationPatch(BaseModel):
         # and model_fields_set contains the field
         if self.default_ticket_fields is None and "default_ticket_fields" in self.model_fields_set:
             _dict['default_ticket_fields'] = None
-
-        # set to None if webhook_enabled (nullable) is None
-        # and model_fields_set contains the field
-        if self.webhook_enabled is None and "webhook_enabled" in self.model_fields_set:
-            _dict['webhook_enabled'] = None
 
         # set to None if webhook_secret (nullable) is None
         # and model_fields_set contains the field

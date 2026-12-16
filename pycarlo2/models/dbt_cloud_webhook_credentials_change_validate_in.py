@@ -82,16 +82,6 @@ class DbtCloudWebhookCredentialsChangeValidateIn(BaseModel):
         if self.hmac_secret is None and "hmac_secret" in self.model_fields_set:
             _dict['hmac_secret'] = None
 
-        # set to None if account_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.account_id is None and "account_id" in self.model_fields_set:
-            _dict['account_id'] = None
-
-        # set to None if webhook_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.webhook_id is None and "webhook_id" in self.model_fields_set:
-            _dict['webhook_id'] = None
-
         # set to None if base_url (nullable) is None
         # and model_fields_set contains the field
         if self.base_url is None and "base_url" in self.model_fields_set:

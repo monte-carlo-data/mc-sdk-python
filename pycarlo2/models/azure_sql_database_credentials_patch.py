@@ -88,21 +88,6 @@ class AzureSqlDatabaseCredentialsPatch(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if host (nullable) is None
-        # and model_fields_set contains the field
-        if self.host is None and "host" in self.model_fields_set:
-            _dict['host'] = None
-
-        # set to None if port (nullable) is None
-        # and model_fields_set contains the field
-        if self.port is None and "port" in self.model_fields_set:
-            _dict['port'] = None
-
-        # set to None if db_name (nullable) is None
-        # and model_fields_set contains the field
-        if self.db_name is None and "db_name" in self.model_fields_set:
-            _dict['db_name'] = None
-
         # set to None if user (nullable) is None
         # and model_fields_set contains the field
         if self.user is None and "user" in self.model_fields_set:
@@ -112,11 +97,6 @@ class AzureSqlDatabaseCredentialsPatch(BaseModel):
         # and model_fields_set contains the field
         if self.password is None and "password" in self.model_fields_set:
             _dict['password'] = None
-
-        # set to None if auth_mode (nullable) is None
-        # and model_fields_set contains the field
-        if self.auth_mode is None and "auth_mode" in self.model_fields_set:
-            _dict['auth_mode'] = None
 
         # set to None if identity_client_id (nullable) is None
         # and model_fields_set contains the field

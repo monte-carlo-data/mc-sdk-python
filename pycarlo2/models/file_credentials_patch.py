@@ -90,11 +90,6 @@ class FileCredentialsPatch(BaseModel):
         if self.workgroup is None and "workgroup" in self.model_fields_set:
             _dict['workgroup'] = None
 
-        # set to None if file_path (nullable) is None
-        # and model_fields_set contains the field
-        if self.file_path is None and "file_path" in self.model_fields_set:
-            _dict['file_path'] = None
-
         return _dict
 
     @classmethod

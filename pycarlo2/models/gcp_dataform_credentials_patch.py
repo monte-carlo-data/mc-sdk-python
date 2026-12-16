@@ -70,16 +70,6 @@ class GcpDataformCredentialsPatch(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if project_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.project_id is None and "project_id" in self.model_fields_set:
-            _dict['project_id'] = None
-
-        # set to None if locations (nullable) is None
-        # and model_fields_set contains the field
-        if self.locations is None and "locations" in self.model_fields_set:
-            _dict['locations'] = None
-
         # set to None if service_account_key (nullable) is None
         # and model_fields_set contains the field
         if self.service_account_key is None and "service_account_key" in self.model_fields_set:

@@ -92,11 +92,6 @@ class AzureKeyVaultCredentialsPatch(BaseModel):
         if self.workgroup is None and "workgroup" in self.model_fields_set:
             _dict['workgroup'] = None
 
-        # set to None if akv_secret (nullable) is None
-        # and model_fields_set contains the field
-        if self.akv_secret is None and "akv_secret" in self.model_fields_set:
-            _dict['akv_secret'] = None
-
         # set to None if akv_vault_name (nullable) is None
         # and model_fields_set contains the field
         if self.akv_vault_name is None and "akv_vault_name" in self.model_fields_set:

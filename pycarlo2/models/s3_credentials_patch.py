@@ -109,25 +109,10 @@ class S3CredentialsPatch(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if assumable_role (nullable) is None
-        # and model_fields_set contains the field
-        if self.assumable_role is None and "assumable_role" in self.model_fields_set:
-            _dict['assumable_role'] = None
-
         # set to None if external_id (nullable) is None
         # and model_fields_set contains the field
         if self.external_id is None and "external_id" in self.model_fields_set:
             _dict['external_id'] = None
-
-        # set to None if bucket (nullable) is None
-        # and model_fields_set contains the field
-        if self.bucket is None and "bucket" in self.model_fields_set:
-            _dict['bucket'] = None
-
-        # set to None if prefix (nullable) is None
-        # and model_fields_set contains the field
-        if self.prefix is None and "prefix" in self.model_fields_set:
-            _dict['prefix'] = None
 
         return _dict
 

@@ -98,11 +98,6 @@ class LookerGitCloneCredentialsChangeValidateIn(BaseModel):
         if self.ssh_key is None and "ssh_key" in self.model_fields_set:
             _dict['ssh_key'] = None
 
-        # set to None if repo_url (nullable) is None
-        # and model_fields_set contains the field
-        if self.repo_url is None and "repo_url" in self.model_fields_set:
-            _dict['repo_url'] = None
-
         return _dict
 
     @classmethod

@@ -65,11 +65,6 @@ class AirflowCredentialsPatch(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if host_name (nullable) is None
-        # and model_fields_set contains the field
-        if self.host_name is None and "host_name" in self.model_fields_set:
-            _dict['host_name'] = None
-
         return _dict
 
     @classmethod

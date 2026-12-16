@@ -137,11 +137,6 @@ class InformaticaV2CredentialsPatch(BaseModel):
         if self.oauth_password is None and "oauth_password" in self.model_fields_set:
             _dict['oauth_password'] = None
 
-        # set to None if auth_mode (nullable) is None
-        # and model_fields_set contains the field
-        if self.auth_mode is None and "auth_mode" in self.model_fields_set:
-            _dict['auth_mode'] = None
-
         return _dict
 
     @classmethod

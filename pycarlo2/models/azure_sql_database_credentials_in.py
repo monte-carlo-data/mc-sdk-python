@@ -10,9 +10,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+from typing import Any, ClassVar, Dict, Optional
 from typing_extensions import Annotated
+from pycarlo2.models.azure_sql_database_auth_mode import AzureSqlDatabaseAuthMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -23,10 +24,25 @@ class AzureSqlDatabaseCredentialsIn(BaseModel):
     """ # noqa: E501
     host: Annotated[str, Field(min_length=1, strict=True, max_length=255)] = Field(description="Hostname of the database endpoint.")
     port: Annotated[int, Field(le=65535, strict=True, ge=1)] = Field(description="Port the database listens on.")
-    user: Annotated[str, Field(min_length=1, strict=True, max_length=200)] = Field(description="Database user Monte Carlo logs in as.")
-    password: Annotated[str, Field(min_length=1, strict=True, max_length=1024)] = Field(description="Password of the database user. Stored by Monte Carlo and never returned.")
+    user: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = Field(default=None, description="SQL login Monte Carlo signs in as, for `sql`.")
+    password: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=1024)]] = Field(default=None, description="Password of `user`, for `sql`. Stored by Monte Carlo and never returned.")
     db_name: Annotated[str, Field(min_length=1, strict=True, max_length=200)] = Field(description="Database to connect to.")
-    __properties: ClassVar[List[str]] = ["host", "port", "user", "password", "db_name"]
+    auth_mode: Optional[AzureSqlDatabaseAuthMode] = Field(default=None, description="How Monte Carlo signs in. `sql` takes `user` and `password`. `managed_identity` signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. Its `host` must end in `.database.windows.net`, `.database.usgovcloudapi.net` or `.database.chinacloudapi.cn`.")
+    identity_client_id: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity.")
+    __properties: ClassVar[List[str]] = ["host", "port", "user", "password", "db_name", "auth_mode", "identity_client_id"]
+
+    @field_validator('identity_client_id')
+    def identity_client_id_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not isinstance(value, str):
+            value = str(value)
+
+        if not re.match(r"^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$", value):
+            raise ValueError(r"must validate the regular expression /^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$/")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -67,6 +83,21 @@ class AzureSqlDatabaseCredentialsIn(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if user (nullable) is None
+        # and model_fields_set contains the field
+        if self.user is None and "user" in self.model_fields_set:
+            _dict['user'] = None
+
+        # set to None if password (nullable) is None
+        # and model_fields_set contains the field
+        if self.password is None and "password" in self.model_fields_set:
+            _dict['password'] = None
+
+        # set to None if identity_client_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.identity_client_id is None and "identity_client_id" in self.model_fields_set:
+            _dict['identity_client_id'] = None
+
         return _dict
 
     @classmethod
@@ -83,7 +114,9 @@ class AzureSqlDatabaseCredentialsIn(BaseModel):
             "port": obj.get("port"),
             "user": obj.get("user"),
             "password": obj.get("password"),
-            "db_name": obj.get("db_name")
+            "db_name": obj.get("db_name"),
+            "auth_mode": obj.get("auth_mode"),
+            "identity_client_id": obj.get("identity_client_id")
         })
         return _obj
 

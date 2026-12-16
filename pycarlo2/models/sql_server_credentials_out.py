@@ -32,13 +32,14 @@ class SqlServerCredentialsOut(BaseModel):
     host: StrictStr = Field(description="Hostname of the database endpoint. For `kerberos`, the fully qualified name the server's service principal is registered under.")
     port: StrictInt = Field(description="Port the database listens on.")
     db_name: Optional[StrictStr] = Field(description="Database to connect to. Null when none is set.")
-    auth_mode: SqlServerAuthMode = Field(description="How Monte Carlo signs in. `sql` takes `user` and `password`. `kerberos` takes `realm`, `kdc`, `principal`, and one of `keytab_base64` or `password`.")
-    user: Optional[StrictStr] = Field(description="SQL login Monte Carlo signs in as, for `sql`. Null for `kerberos`.")
-    realm: Optional[StrictStr] = Field(description="Kerberos realm, normally the Active Directory domain in capitals, for `kerberos`. Null for `sql`.")
-    kdc: Optional[StrictStr] = Field(description="Hostname of the key distribution center, optionally with `:port`, for `kerberos`. Null for `sql`.")
-    principal: Optional[StrictStr] = Field(description="Active Directory principal Monte Carlo signs in as, for `kerberos`. Null for `sql`.")
+    auth_mode: SqlServerAuthMode = Field(description="How Monte Carlo signs in. `sql` takes `user` and `password`. `kerberos` takes `realm`, `kdc`, `principal`, and one of `keytab_base64` or `password`. `managed_identity` signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. Its `host` must end in `.database.windows.net`, `.database.usgovcloudapi.net` or `.database.chinacloudapi.cn`.")
+    user: Optional[StrictStr] = Field(description="SQL login Monte Carlo signs in as, for `sql`. Null for other modes.")
+    realm: Optional[StrictStr] = Field(description="Kerberos realm, normally the Active Directory domain in capitals, for `kerberos`. Null for other modes.")
+    kdc: Optional[StrictStr] = Field(description="Hostname of the key distribution center, optionally with `:port`, for `kerberos`. Null for other modes.")
+    principal: Optional[StrictStr] = Field(description="Active Directory principal Monte Carlo signs in as, for `kerberos`. Null for other modes.")
+    identity_client_id: Optional[StrictStr] = Field(description="Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity. Null when none is set.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "connection_type", "storage_type", "created_time", "host", "port", "db_name", "auth_mode", "user", "realm", "kdc", "principal"]
+    __properties: ClassVar[List[str]] = ["id", "connection_type", "storage_type", "created_time", "host", "port", "db_name", "auth_mode", "user", "realm", "kdc", "principal", "identity_client_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -111,6 +112,11 @@ class SqlServerCredentialsOut(BaseModel):
         if self.principal is None and "principal" in self.model_fields_set:
             _dict['principal'] = None
 
+        # set to None if identity_client_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.identity_client_id is None and "identity_client_id" in self.model_fields_set:
+            _dict['identity_client_id'] = None
+
         return _dict
 
     @classmethod
@@ -134,7 +140,8 @@ class SqlServerCredentialsOut(BaseModel):
             "user": obj.get("user"),
             "realm": obj.get("realm"),
             "kdc": obj.get("kdc"),
-            "principal": obj.get("principal")
+            "principal": obj.get("principal"),
+            "identity_client_id": obj.get("identity_client_id")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

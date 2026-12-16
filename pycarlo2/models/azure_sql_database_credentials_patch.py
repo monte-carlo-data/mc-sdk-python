@@ -10,9 +10,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, Optional
 from typing_extensions import Annotated
+from pycarlo2.models.azure_sql_database_auth_mode import AzureSqlDatabaseAuthMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -21,15 +22,32 @@ class AzureSqlDatabaseCredentialsPatch(BaseModel):
     """
     A change to existing Azure SQL Database credentials.
     
-    A field left out is unchanged. `password` set to null is unchanged. `host`, `port`, `db_name`
-    and `user` cannot be cleared. Sending an empty body returns the credentials as they are.
+    A field left out is unchanged. `password` set to null is unchanged. `identity_client_id` set
+    to null is cleared. `host`, `port`, `db_name` and `auth_mode` cannot be cleared. A new
+    `auth_mode` drops the fields and the secret of the old one, so send the new mode's fields
+    with it. Sending an empty body returns the credentials as they are.
     """ # noqa: E501
     host: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = Field(default=None, description="Hostname of the database endpoint. Changing it requires sending the credentials' secrets again.")
     port: Optional[Annotated[int, Field(le=65535, strict=True, ge=1)]] = Field(default=None, description="Port the database listens on.")
     db_name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = Field(default=None, description="Database to connect to.")
-    user: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = Field(default=None, description="Database user Monte Carlo logs in as.")
+    user: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = Field(default=None, description="SQL login Monte Carlo signs in as, for `sql`.")
     password: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=1024)]] = Field(default=None, description="New password of the database user.")
-    __properties: ClassVar[List[str]] = ["host", "port", "db_name", "user", "password"]
+    auth_mode: Optional[AzureSqlDatabaseAuthMode] = Field(default=None, description="How Monte Carlo signs in. `sql` takes `user` and `password`. `managed_identity` signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. Its `host` must end in `.database.windows.net`, `.database.usgovcloudapi.net` or `.database.chinacloudapi.cn`.")
+    identity_client_id: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity.")
+    __properties: ClassVar[List[str]] = ["host", "port", "db_name", "user", "password", "auth_mode", "identity_client_id"]
+
+    @field_validator('identity_client_id')
+    def identity_client_id_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not isinstance(value, str):
+            value = str(value)
+
+        if not re.match(r"^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$", value):
+            raise ValueError(r"must validate the regular expression /^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$/")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -95,6 +113,16 @@ class AzureSqlDatabaseCredentialsPatch(BaseModel):
         if self.password is None and "password" in self.model_fields_set:
             _dict['password'] = None
 
+        # set to None if auth_mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.auth_mode is None and "auth_mode" in self.model_fields_set:
+            _dict['auth_mode'] = None
+
+        # set to None if identity_client_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.identity_client_id is None and "identity_client_id" in self.model_fields_set:
+            _dict['identity_client_id'] = None
+
         return _dict
 
     @classmethod
@@ -111,7 +139,9 @@ class AzureSqlDatabaseCredentialsPatch(BaseModel):
             "port": obj.get("port"),
             "db_name": obj.get("db_name"),
             "user": obj.get("user"),
-            "password": obj.get("password")
+            "password": obj.get("password"),
+            "auth_mode": obj.get("auth_mode"),
+            "identity_client_id": obj.get("identity_client_id")
         })
         return _obj
 

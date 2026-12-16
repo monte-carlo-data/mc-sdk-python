@@ -12,8 +12,9 @@ import json
 
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
+from pycarlo2.models.azure_sql_database_auth_mode import AzureSqlDatabaseAuthMode
 from pycarlo2.models.credentials_storage_type import CredentialsStorageType
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,9 +31,11 @@ class AzureSqlDatabaseCredentialsOut(BaseModel):
     host: StrictStr = Field(description="Hostname of the database endpoint.")
     port: StrictInt = Field(description="Port the database listens on.")
     db_name: StrictStr = Field(description="Database to connect to.")
-    user: StrictStr = Field(description="Database user Monte Carlo logs in as.")
+    user: Optional[StrictStr] = Field(description="SQL login Monte Carlo signs in as, for `sql`. Null for `managed_identity`.")
+    auth_mode: AzureSqlDatabaseAuthMode = Field(description="How Monte Carlo signs in. `sql` takes `user` and `password`. `managed_identity` signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. Its `host` must end in `.database.windows.net`, `.database.usgovcloudapi.net` or `.database.chinacloudapi.cn`.")
+    identity_client_id: Optional[StrictStr] = Field(description="Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity. Null when none is set.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "connection_type", "storage_type", "created_time", "host", "port", "db_name", "user"]
+    __properties: ClassVar[List[str]] = ["id", "connection_type", "storage_type", "created_time", "host", "port", "db_name", "user", "auth_mode", "identity_client_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +83,16 @@ class AzureSqlDatabaseCredentialsOut(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if user (nullable) is None
+        # and model_fields_set contains the field
+        if self.user is None and "user" in self.model_fields_set:
+            _dict['user'] = None
+
+        # set to None if identity_client_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.identity_client_id is None and "identity_client_id" in self.model_fields_set:
+            _dict['identity_client_id'] = None
+
         return _dict
 
     @classmethod
@@ -99,7 +112,9 @@ class AzureSqlDatabaseCredentialsOut(BaseModel):
             "host": obj.get("host"),
             "port": obj.get("port"),
             "db_name": obj.get("db_name"),
-            "user": obj.get("user")
+            "user": obj.get("user"),
+            "auth_mode": obj.get("auth_mode"),
+            "identity_client_id": obj.get("identity_client_id")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

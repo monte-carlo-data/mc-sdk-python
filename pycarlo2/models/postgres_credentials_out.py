@@ -15,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, Strict
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from pycarlo2.models.credentials_storage_type import CredentialsStorageType
+from pycarlo2.models.postgres_auth_mode import PostgresAuthMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -37,8 +38,10 @@ class PostgresCredentialsOut(BaseModel):
     ssl_verify_identity: Optional[StrictBool] = Field(description="Check the certificate and that it names the host. Null when unset.")
     ssl_skip_cert_verification: Optional[StrictBool] = Field(description="Encrypt the connection without checking the server's certificate. Null when unset.")
     rds_proxy: Optional[StrictBool] = Field(description="Whether `host` is an Amazon RDS Proxy endpoint. Null when unset.")
+    auth_mode: PostgresAuthMode = Field(description="How Monte Carlo signs in. `password` takes `password`. `managed_identity` is for Azure Database for PostgreSQL: it signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. `user` is then the PostgreSQL role the identity signs in as. Its `host` must end in `.postgres.database.azure.com`, `.postgres.database.usgovcloudapi.net`, `.postgres.database.chinacloudapi.cn`, and it cannot be combined with `rds_proxy` or `ssl_disabled`.")
+    identity_client_id: Optional[StrictStr] = Field(description="Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity. Null when none is set.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "connection_type", "storage_type", "created_time", "host", "port", "db_name", "user", "ssl_ca_data", "ssl_disabled", "ssl_verify_cert", "ssl_verify_identity", "ssl_skip_cert_verification", "rds_proxy"]
+    __properties: ClassVar[List[str]] = ["id", "connection_type", "storage_type", "created_time", "host", "port", "db_name", "user", "ssl_ca_data", "ssl_disabled", "ssl_verify_cert", "ssl_verify_identity", "ssl_skip_cert_verification", "rds_proxy", "auth_mode", "identity_client_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -116,6 +119,11 @@ class PostgresCredentialsOut(BaseModel):
         if self.rds_proxy is None and "rds_proxy" in self.model_fields_set:
             _dict['rds_proxy'] = None
 
+        # set to None if identity_client_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.identity_client_id is None and "identity_client_id" in self.model_fields_set:
+            _dict['identity_client_id'] = None
+
         return _dict
 
     @classmethod
@@ -141,7 +149,9 @@ class PostgresCredentialsOut(BaseModel):
             "ssl_verify_cert": obj.get("ssl_verify_cert"),
             "ssl_verify_identity": obj.get("ssl_verify_identity"),
             "ssl_skip_cert_verification": obj.get("ssl_skip_cert_verification"),
-            "rds_proxy": obj.get("rds_proxy")
+            "rds_proxy": obj.get("rds_proxy"),
+            "auth_mode": obj.get("auth_mode"),
+            "identity_client_id": obj.get("identity_client_id")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

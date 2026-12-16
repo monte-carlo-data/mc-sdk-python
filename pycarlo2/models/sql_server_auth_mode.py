@@ -14,8 +14,9 @@ from typing_extensions import Self
 
 class SqlServerAuthMode(str, Enum):
     """
-    How Monte Carlo signs in to SQL Server: with a SQL login, or with Windows
-    Authentication (Kerberos) as an Active Directory principal.
+    How Monte Carlo signs in to SQL Server: with a SQL login, with Windows Authentication
+    (Kerberos) as an Active Directory principal, or with the Azure managed identity of a
+    collection agent running in Azure.
     """
 
     """
@@ -23,6 +24,7 @@ class SqlServerAuthMode(str, Enum):
     """
     SQL = 'sql'
     KERBEROS = 'kerberos'
+    MANAGED_IDENTITY = 'managed_identity'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

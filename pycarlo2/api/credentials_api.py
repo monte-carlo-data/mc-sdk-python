@@ -1228,7 +1228,10 @@ class CredentialsApi:
         Monte Carlo keeps the password and returns everything else. Create the credentials first, then
         create a connection that references them. Nothing is checked against Azure SQL Database here.
         
-        An account holds a limited number of credentials; past that the create is refused.
+        `auth_mode` decides what else to send: `user` and `password` for `sql`, or nothing more for
+        `managed_identity`, with `identity_client_id` for a user-assigned identity. A connection with
+        `managed_identity` needs a deployment whose collection agent runs in Azure. An account holds
+        a limited number of credentials; past that the create is refused.
 
         :param azure_sql_database_credentials_in: (required)
         :type azure_sql_database_credentials_in: AzureSqlDatabaseCredentialsIn
@@ -5500,8 +5503,13 @@ class CredentialsApi:
         create a connection that references them. Nothing is checked against PostgreSQL here.
         
         Send `ssl_ca_data` to check the server against your own CA, or `ssl_disabled` to connect without
-        TLS. The two cannot be combined. An account holds a limited number of credentials; past that the
-        create is refused.
+        TLS. The two cannot be combined.
+        
+        `auth_mode` decides what else to send: `password` for `password`, or nothing more for
+        `managed_identity`, with `identity_client_id` for a user-assigned identity. With
+        `managed_identity`, `user` is the PostgreSQL role the identity signs in as, and a connection
+        needs a deployment whose collection agent runs in Azure. An account holds a limited number of
+        credentials; past that the create is refused.
 
         :param postgres_credentials_in: (required)
         :type postgres_credentials_in: PostgresCredentialsIn
@@ -7248,9 +7256,11 @@ class CredentialsApi:
         credentials first, then create a connection that references them. Nothing is checked
         against SQL Server here.
         
-        `auth_mode` decides what else to send: `user` and `password` for `sql`, or `realm`, `kdc`,
-        `principal` and one of `keytab_base64` or `password` for `kerberos`. An account holds a
-        limited number of credentials; past that the create is refused.
+        `auth_mode` decides what else to send: `user` and `password` for `sql`, `realm`, `kdc`,
+        `principal` and one of `keytab_base64` or `password` for `kerberos`, or nothing more for
+        `managed_identity`, with `identity_client_id` for a user-assigned identity. A connection with
+        `managed_identity` needs a deployment whose collection agent runs in Azure. An account holds
+        a limited number of credentials; past that the create is refused.
 
         :param sql_server_credentials_in: (required)
         :type sql_server_credentials_in: SqlServerCredentialsIn
@@ -22913,8 +22923,10 @@ class CredentialsApi:
         Change Azure SQL Database credentials in place.
         
         Every connection using the credentials picks up the change. Send only the fields to change: a
-        field left out is unchanged, and `password` set to null is unchanged. Sending an empty body
-        returns the credentials as they are.
+        field left out is unchanged, and `password` set to null is unchanged. A new `auth_mode` drops
+        the fields and the secret of the old one. A change to `managed_identity` is refused while a
+        connection using the credentials runs on a deployment with no agent in Azure. Sending an
+        empty body returns the credentials as they are.
 
         :param credentials_id: Id of the credentials, as returned when they are created or listed. (required)
         :type credentials_id: UUID
@@ -22957,6 +22969,7 @@ class CredentialsApi:
             '422': "ProblemOut",
             '429': "ProblemOut",
             '503': "ProblemOut",
+            '409': "ProblemOut",
             '401': "ProblemOut",
             '403': "ProblemOut",
             '500': "ProblemOut",
@@ -27317,7 +27330,10 @@ class CredentialsApi:
         
         Every connection using the credentials picks up the change. Send only the fields to change: a
         field left out is unchanged, a setting or an `ssl_*` field set to null is cleared, and
-        `password` set to null is unchanged. Sending an empty body returns the credentials as they are.
+        `password` set to null is unchanged. A new `auth_mode` drops the fields and the secret of the
+        old one. A change to `managed_identity` is refused while a connection using the credentials
+        runs on a deployment with no agent in Azure. Sending an empty body returns the credentials as
+        they are.
 
         :param credentials_id: Id of the credentials, as returned when they are created or listed. (required)
         :type credentials_id: UUID
@@ -27360,6 +27376,7 @@ class CredentialsApi:
             '422': "ProblemOut",
             '429': "ProblemOut",
             '503': "ProblemOut",
+            '409': "ProblemOut",
             '401': "ProblemOut",
             '403': "ProblemOut",
             '500': "ProblemOut",
@@ -29120,7 +29137,9 @@ class CredentialsApi:
         
         Every connection using the credentials picks up the change. Send only the fields to change.
         A new `auth_mode` drops the fields and the secret of the old one, so send the new mode's
-        fields with it. Sending an empty body returns the credentials as they are.
+        fields with it. A change to `managed_identity` is refused while a connection using the
+        credentials runs on a deployment with no agent in Azure. Sending an empty body returns the
+        credentials as they are.
 
         :param credentials_id: Id of the credentials, as returned when they are created or listed. (required)
         :type credentials_id: UUID
@@ -29163,6 +29182,7 @@ class CredentialsApi:
             '422': "ProblemOut",
             '429': "ProblemOut",
             '503': "ProblemOut",
+            '409': "ProblemOut",
             '401': "ProblemOut",
             '403': "ProblemOut",
             '500': "ProblemOut",

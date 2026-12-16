@@ -112,6 +112,7 @@ __all__ = [
     "AzureKeyVaultCredentialsOut",
     "AzureKeyVaultCredentialsPatch",
     "AzureKeyVaultCredentialsValidateIn",
+    "AzureSqlDatabaseAuthMode",
     "AzureSqlDatabaseCredentialsChangeValidateIn",
     "AzureSqlDatabaseCredentialsIn",
     "AzureSqlDatabaseCredentialsOut",
@@ -379,6 +380,7 @@ __all__ = [
     "PineconeCredentialsOut",
     "PineconeCredentialsPatch",
     "PineconeCredentialsValidateIn",
+    "PostgresAuthMode",
     "PostgresCredentialsChangeValidateIn",
     "PostgresCredentialsIn",
     "PostgresCredentialsOut",
@@ -601,6 +603,7 @@ from pycarlo2.models.azure_key_vault_credentials_in import AzureKeyVaultCredenti
 from pycarlo2.models.azure_key_vault_credentials_out import AzureKeyVaultCredentialsOut as AzureKeyVaultCredentialsOut
 from pycarlo2.models.azure_key_vault_credentials_patch import AzureKeyVaultCredentialsPatch as AzureKeyVaultCredentialsPatch
 from pycarlo2.models.azure_key_vault_credentials_validate_in import AzureKeyVaultCredentialsValidateIn as AzureKeyVaultCredentialsValidateIn
+from pycarlo2.models.azure_sql_database_auth_mode import AzureSqlDatabaseAuthMode as AzureSqlDatabaseAuthMode
 from pycarlo2.models.azure_sql_database_credentials_change_validate_in import AzureSqlDatabaseCredentialsChangeValidateIn as AzureSqlDatabaseCredentialsChangeValidateIn
 from pycarlo2.models.azure_sql_database_credentials_in import AzureSqlDatabaseCredentialsIn as AzureSqlDatabaseCredentialsIn
 from pycarlo2.models.azure_sql_database_credentials_out import AzureSqlDatabaseCredentialsOut as AzureSqlDatabaseCredentialsOut
@@ -868,6 +871,7 @@ from pycarlo2.models.pinecone_credentials_in import PineconeCredentialsIn as Pin
 from pycarlo2.models.pinecone_credentials_out import PineconeCredentialsOut as PineconeCredentialsOut
 from pycarlo2.models.pinecone_credentials_patch import PineconeCredentialsPatch as PineconeCredentialsPatch
 from pycarlo2.models.pinecone_credentials_validate_in import PineconeCredentialsValidateIn as PineconeCredentialsValidateIn
+from pycarlo2.models.postgres_auth_mode import PostgresAuthMode as PostgresAuthMode
 from pycarlo2.models.postgres_credentials_change_validate_in import PostgresCredentialsChangeValidateIn as PostgresCredentialsChangeValidateIn
 from pycarlo2.models.postgres_credentials_in import PostgresCredentialsIn as PostgresCredentialsIn
 from pycarlo2.models.postgres_credentials_out import PostgresCredentialsOut as PostgresCredentialsOut

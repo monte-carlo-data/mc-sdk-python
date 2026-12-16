@@ -13,7 +13,9 @@ Name | Type | Description | Notes
 **host** | **str** | Hostname of the database endpoint. | 
 **port** | **int** | Port the database listens on. | 
 **db_name** | **str** | Database to connect to. | 
-**user** | **str** | Database user Monte Carlo logs in as. | 
+**user** | **str** | SQL login Monte Carlo signs in as, for &#x60;sql&#x60;. Null for &#x60;managed_identity&#x60;. | 
+**auth_mode** | [**AzureSqlDatabaseAuthMode**](AzureSqlDatabaseAuthMode.md) | How Monte Carlo signs in. &#x60;sql&#x60; takes &#x60;user&#x60; and &#x60;password&#x60;. &#x60;managed_identity&#x60; signs in as the Azure managed identity of the deployment&#39;s collection agent, which must run in Azure. It takes no secret, and an optional &#x60;identity_client_id&#x60;. Its &#x60;host&#x60; must end in &#x60;.database.windows.net&#x60;, &#x60;.database.usgovcloudapi.net&#x60; or &#x60;.database.chinacloudapi.cn&#x60;. | 
+**identity_client_id** | **str** | Client ID of the user-assigned managed identity Monte Carlo signs in as, for &#x60;managed_identity&#x60;. Leave it out to sign in as the agent&#39;s system-assigned identity. Null when none is set. | 
 
 ## Example
 

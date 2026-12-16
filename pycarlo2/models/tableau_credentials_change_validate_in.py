@@ -122,11 +122,6 @@ class TableauCredentialsChangeValidateIn(BaseModel):
         if self.connected_app_secret_value is None and "connected_app_secret_value" in self.model_fields_set:
             _dict['connected_app_secret_value'] = None
 
-        # set to None if server_name (nullable) is None
-        # and model_fields_set contains the field
-        if self.server_name is None and "server_name" in self.model_fields_set:
-            _dict['server_name'] = None
-
         return _dict
 
     @classmethod

@@ -71,16 +71,6 @@ class LookerCredentialsChangeValidateIn(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if base_url (nullable) is None
-        # and model_fields_set contains the field
-        if self.base_url is None and "base_url" in self.model_fields_set:
-            _dict['base_url'] = None
-
-        # set to None if api_client_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.api_client_id is None and "api_client_id" in self.model_fields_set:
-            _dict['api_client_id'] = None
-
         # set to None if api_client_secret (nullable) is None
         # and model_fields_set contains the field
         if self.api_client_secret is None and "api_client_secret" in self.model_fields_set:

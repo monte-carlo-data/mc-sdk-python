@@ -89,21 +89,6 @@ class PowerBiCredentialsPatch(BaseModel):
         if self.password is None and "password" in self.model_fields_set:
             _dict['password'] = None
 
-        # set to None if tenant_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.tenant_id is None and "tenant_id" in self.model_fields_set:
-            _dict['tenant_id'] = None
-
-        # set to None if app_client_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.app_client_id is None and "app_client_id" in self.model_fields_set:
-            _dict['app_client_id'] = None
-
-        # set to None if auth_mode (nullable) is None
-        # and model_fields_set contains the field
-        if self.auth_mode is None and "auth_mode" in self.model_fields_set:
-            _dict['auth_mode'] = None
-
         return _dict
 
     @classmethod

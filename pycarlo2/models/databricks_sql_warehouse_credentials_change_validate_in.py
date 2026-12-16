@@ -75,16 +75,6 @@ class DatabricksSqlWarehouseCredentialsChangeValidateIn(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if workspace_url (nullable) is None
-        # and model_fields_set contains the field
-        if self.workspace_url is None and "workspace_url" in self.model_fields_set:
-            _dict['workspace_url'] = None
-
-        # set to None if sql_warehouse_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.sql_warehouse_id is None and "sql_warehouse_id" in self.model_fields_set:
-            _dict['sql_warehouse_id'] = None
-
         # set to None if workspace_id (nullable) is None
         # and model_fields_set contains the field
         if self.workspace_id is None and "workspace_id" in self.model_fields_set:

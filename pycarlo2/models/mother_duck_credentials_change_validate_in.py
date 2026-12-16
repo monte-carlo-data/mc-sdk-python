@@ -69,11 +69,6 @@ class MotherDuckCredentialsChangeValidateIn(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if db_name (nullable) is None
-        # and model_fields_set contains the field
-        if self.db_name is None and "db_name" in self.model_fields_set:
-            _dict['db_name'] = None
-
         # set to None if token (nullable) is None
         # and model_fields_set contains the field
         if self.token is None and "token" in self.model_fields_set:

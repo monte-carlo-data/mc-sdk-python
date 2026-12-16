@@ -88,11 +88,6 @@ class SalesforceCrmCredentialsChangeValidateIn(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if auth_mode (nullable) is None
-        # and model_fields_set contains the field
-        if self.auth_mode is None and "auth_mode" in self.model_fields_set:
-            _dict['auth_mode'] = None
-
         # set to None if username (nullable) is None
         # and model_fields_set contains the field
         if self.username is None and "username" in self.model_fields_set:

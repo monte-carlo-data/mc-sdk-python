@@ -71,20 +71,10 @@ class MulesoftCredentialsPatch(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if app_client_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.app_client_id is None and "app_client_id" in self.model_fields_set:
-            _dict['app_client_id'] = None
-
         # set to None if app_client_secret (nullable) is None
         # and model_fields_set contains the field
         if self.app_client_secret is None and "app_client_secret" in self.model_fields_set:
             _dict['app_client_secret'] = None
-
-        # set to None if region (nullable) is None
-        # and model_fields_set contains the field
-        if self.region is None and "region" in self.model_fields_set:
-            _dict['region'] = None
 
         # set to None if org_id (nullable) is None
         # and model_fields_set contains the field

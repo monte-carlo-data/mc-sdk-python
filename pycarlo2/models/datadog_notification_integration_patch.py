@@ -68,16 +68,6 @@ class DatadogNotificationIntegrationPatch(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if name (nullable) is None
-        # and model_fields_set contains the field
-        if self.name is None and "name" in self.model_fields_set:
-            _dict['name'] = None
-
-        # set to None if site (nullable) is None
-        # and model_fields_set contains the field
-        if self.site is None and "site" in self.model_fields_set:
-            _dict['site'] = None
-
         # set to None if api_key (nullable) is None
         # and model_fields_set contains the field
         if self.api_key is None and "api_key" in self.model_fields_set:

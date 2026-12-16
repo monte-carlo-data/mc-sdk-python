@@ -108,16 +108,6 @@ class SparkCredentialsChangeValidateIn(BaseModel):
         if self.url is None and "url" in self.model_fields_set:
             _dict['url'] = None
 
-        # set to None if mode (nullable) is None
-        # and model_fields_set contains the field
-        if self.mode is None and "mode" in self.model_fields_set:
-            _dict['mode'] = None
-
-        # set to None if user (nullable) is None
-        # and model_fields_set contains the field
-        if self.user is None and "user" in self.model_fields_set:
-            _dict['user'] = None
-
         # set to None if password (nullable) is None
         # and model_fields_set contains the field
         if self.password is None and "password" in self.model_fields_set:

@@ -73,35 +73,10 @@ class AzureDataFactoryCredentialsChangeValidateIn(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if tenant_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.tenant_id is None and "tenant_id" in self.model_fields_set:
-            _dict['tenant_id'] = None
-
-        # set to None if app_client_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.app_client_id is None and "app_client_id" in self.model_fields_set:
-            _dict['app_client_id'] = None
-
         # set to None if app_client_secret (nullable) is None
         # and model_fields_set contains the field
         if self.app_client_secret is None and "app_client_secret" in self.model_fields_set:
             _dict['app_client_secret'] = None
-
-        # set to None if subscription_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.subscription_id is None and "subscription_id" in self.model_fields_set:
-            _dict['subscription_id'] = None
-
-        # set to None if resource_group_name (nullable) is None
-        # and model_fields_set contains the field
-        if self.resource_group_name is None and "resource_group_name" in self.model_fields_set:
-            _dict['resource_group_name'] = None
-
-        # set to None if factory_name (nullable) is None
-        # and model_fields_set contains the field
-        if self.factory_name is None and "factory_name" in self.model_fields_set:
-            _dict['factory_name'] = None
 
         return _dict
 

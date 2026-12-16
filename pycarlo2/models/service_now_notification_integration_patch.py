@@ -82,21 +82,6 @@ class ServiceNowNotificationIntegrationPatch(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if name (nullable) is None
-        # and model_fields_set contains the field
-        if self.name is None and "name" in self.model_fields_set:
-            _dict['name'] = None
-
-        # set to None if instance_name (nullable) is None
-        # and model_fields_set contains the field
-        if self.instance_name is None and "instance_name" in self.model_fields_set:
-            _dict['instance_name'] = None
-
-        # set to None if auth_type (nullable) is None
-        # and model_fields_set contains the field
-        if self.auth_type is None and "auth_type" in self.model_fields_set:
-            _dict['auth_type'] = None
-
         # set to None if username (nullable) is None
         # and model_fields_set contains the field
         if self.username is None and "username" in self.model_fields_set:
@@ -132,11 +117,6 @@ class ServiceNowNotificationIntegrationPatch(BaseModel):
         if self.default_incident_fields is None and "default_incident_fields" in self.model_fields_set:
             _dict['default_incident_fields'] = None
 
-        # set to None if webhook_enabled (nullable) is None
-        # and model_fields_set contains the field
-        if self.webhook_enabled is None and "webhook_enabled" in self.model_fields_set:
-            _dict['webhook_enabled'] = None
-
         # set to None if state_mappings (nullable) is None
         # and model_fields_set contains the field
         if self.state_mappings is None and "state_mappings" in self.model_fields_set:
@@ -151,31 +131,6 @@ class ServiceNowNotificationIntegrationPatch(BaseModel):
         # and model_fields_set contains the field
         if self.incident_link_url_pattern is None and "incident_link_url_pattern" in self.model_fields_set:
             _dict['incident_link_url_pattern'] = None
-
-        # set to None if create_incidents (nullable) is None
-        # and model_fields_set contains the field
-        if self.create_incidents is None and "create_incidents" in self.model_fields_set:
-            _dict['create_incidents'] = None
-
-        # set to None if set_description_field (nullable) is None
-        # and model_fields_set contains the field
-        if self.set_description_field is None and "set_description_field" in self.model_fields_set:
-            _dict['set_description_field'] = None
-
-        # set to None if supports_user_table (nullable) is None
-        # and model_fields_set contains the field
-        if self.supports_user_table is None and "supports_user_table" in self.model_fields_set:
-            _dict['supports_user_table'] = None
-
-        # set to None if supports_fetch_fields (nullable) is None
-        # and model_fields_set contains the field
-        if self.supports_fetch_fields is None and "supports_fetch_fields" in self.model_fields_set:
-            _dict['supports_fetch_fields'] = None
-
-        # set to None if supports_fetch_incident (nullable) is None
-        # and model_fields_set contains the field
-        if self.supports_fetch_incident is None and "supports_fetch_incident" in self.model_fields_set:
-            _dict['supports_fetch_incident'] = None
 
         return _dict
 

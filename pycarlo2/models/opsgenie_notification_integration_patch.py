@@ -82,25 +82,10 @@ class OpsgenieNotificationIntegrationPatch(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if name (nullable) is None
-        # and model_fields_set contains the field
-        if self.name is None and "name" in self.model_fields_set:
-            _dict['name'] = None
-
         # set to None if api_key (nullable) is None
         # and model_fields_set contains the field
         if self.api_key is None and "api_key" in self.model_fields_set:
             _dict['api_key'] = None
-
-        # set to None if region (nullable) is None
-        # and model_fields_set contains the field
-        if self.region is None and "region" in self.model_fields_set:
-            _dict['region'] = None
-
-        # set to None if webhook_enabled (nullable) is None
-        # and model_fields_set contains the field
-        if self.webhook_enabled is None and "webhook_enabled" in self.model_fields_set:
-            _dict['webhook_enabled'] = None
 
         # set to None if webhook_secret_name (nullable) is None
         # and model_fields_set contains the field

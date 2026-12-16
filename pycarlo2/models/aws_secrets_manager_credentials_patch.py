@@ -93,11 +93,6 @@ class AwsSecretsManagerCredentialsPatch(BaseModel):
         if self.workgroup is None and "workgroup" in self.model_fields_set:
             _dict['workgroup'] = None
 
-        # set to None if aws_secret (nullable) is None
-        # and model_fields_set contains the field
-        if self.aws_secret is None and "aws_secret" in self.model_fields_set:
-            _dict['aws_secret'] = None
-
         # set to None if aws_region (nullable) is None
         # and model_fields_set contains the field
         if self.aws_region is None and "aws_region" in self.model_fields_set:

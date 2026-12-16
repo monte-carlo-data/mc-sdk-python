@@ -93,11 +93,6 @@ class EnvVarCredentialsChangeValidateIn(BaseModel):
         if self.workgroup is None and "workgroup" in self.model_fields_set:
             _dict['workgroup'] = None
 
-        # set to None if env_var_name (nullable) is None
-        # and model_fields_set contains the field
-        if self.env_var_name is None and "env_var_name" in self.model_fields_set:
-            _dict['env_var_name'] = None
-
         # set to None if kms_key_id (nullable) is None
         # and model_fields_set contains the field
         if self.kms_key_id is None and "kms_key_id" in self.model_fields_set:

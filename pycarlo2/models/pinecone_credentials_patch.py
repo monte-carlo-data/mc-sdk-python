@@ -95,16 +95,6 @@ class PineconeCredentialsPatch(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if environment (nullable) is None
-        # and model_fields_set contains the field
-        if self.environment is None and "environment" in self.model_fields_set:
-            _dict['environment'] = None
-
-        # set to None if project_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.project_id is None and "project_id" in self.model_fields_set:
-            _dict['project_id'] = None
-
         # set to None if api_key (nullable) is None
         # and model_fields_set contains the field
         if self.api_key is None and "api_key" in self.model_fields_set:

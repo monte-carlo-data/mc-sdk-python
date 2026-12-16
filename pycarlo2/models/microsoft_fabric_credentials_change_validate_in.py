@@ -99,31 +99,6 @@ class MicrosoftFabricCredentialsChangeValidateIn(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if host (nullable) is None
-        # and model_fields_set contains the field
-        if self.host is None and "host" in self.model_fields_set:
-            _dict['host'] = None
-
-        # set to None if port (nullable) is None
-        # and model_fields_set contains the field
-        if self.port is None and "port" in self.model_fields_set:
-            _dict['port'] = None
-
-        # set to None if db_name (nullable) is None
-        # and model_fields_set contains the field
-        if self.db_name is None and "db_name" in self.model_fields_set:
-            _dict['db_name'] = None
-
-        # set to None if tenant_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.tenant_id is None and "tenant_id" in self.model_fields_set:
-            _dict['tenant_id'] = None
-
-        # set to None if app_client_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.app_client_id is None and "app_client_id" in self.model_fields_set:
-            _dict['app_client_id'] = None
-
         # set to None if app_client_secret (nullable) is None
         # and model_fields_set contains the field
         if self.app_client_secret is None and "app_client_secret" in self.model_fields_set:

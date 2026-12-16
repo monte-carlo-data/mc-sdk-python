@@ -82,16 +82,6 @@ class DremioCredentialsChangeValidateIn(BaseModel):
         if self.tls is None and "tls" in self.model_fields_set:
             _dict['tls'] = None
 
-        # set to None if host (nullable) is None
-        # and model_fields_set contains the field
-        if self.host is None and "host" in self.model_fields_set:
-            _dict['host'] = None
-
-        # set to None if port (nullable) is None
-        # and model_fields_set contains the field
-        if self.port is None and "port" in self.model_fields_set:
-            _dict['port'] = None
-
         # set to None if token (nullable) is None
         # and model_fields_set contains the field
         if self.token is None and "token" in self.model_fields_set:

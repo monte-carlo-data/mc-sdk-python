@@ -72,16 +72,6 @@ class SnowflakeCredentialsChangeValidateIn(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if account (nullable) is None
-        # and model_fields_set contains the field
-        if self.account is None and "account" in self.model_fields_set:
-            _dict['account'] = None
-
-        # set to None if user (nullable) is None
-        # and model_fields_set contains the field
-        if self.user is None and "user" in self.model_fields_set:
-            _dict['user'] = None
-
         # set to None if private_key (nullable) is None
         # and model_fields_set contains the field
         if self.private_key is None and "private_key" in self.model_fields_set:

@@ -90,11 +90,6 @@ class GcpSecretManagerCredentialsPatch(BaseModel):
         if self.workgroup is None and "workgroup" in self.model_fields_set:
             _dict['workgroup'] = None
 
-        # set to None if gcp_secret (nullable) is None
-        # and model_fields_set contains the field
-        if self.gcp_secret is None and "gcp_secret" in self.model_fields_set:
-            _dict['gcp_secret'] = None
-
         return _dict
 
     @classmethod

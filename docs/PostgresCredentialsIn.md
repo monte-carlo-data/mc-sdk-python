@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **host** | **str** | Hostname of the database endpoint. | 
 **port** | **int** | Port the database listens on. | 
 **user** | **str** | Database user Monte Carlo logs in as. | 
-**password** | **str** | Password of the database user. Stored by Monte Carlo and never returned. | 
+**password** | **str** | Password of &#x60;user&#x60;, for &#x60;password&#x60;. Stored by Monte Carlo and never returned. | [optional] 
 **db_name** | **str** | Database to connect to. | 
 **ssl_ca_data** | **str** | PEM text of the CA certificate the server&#39;s certificate is checked against. | [optional] 
 **ssl_disabled** | **bool** | Connect without TLS. | [optional] 
@@ -17,6 +17,8 @@ Name | Type | Description | Notes
 **ssl_verify_identity** | **bool** | Check the certificate and that it names the host. | [optional] 
 **ssl_skip_cert_verification** | **bool** | Encrypt the connection without checking the server&#39;s certificate. | [optional] 
 **rds_proxy** | **bool** | Whether &#x60;host&#x60; is an Amazon RDS Proxy endpoint. | [optional] 
+**auth_mode** | [**PostgresAuthMode**](PostgresAuthMode.md) | How Monte Carlo signs in. &#x60;password&#x60; takes &#x60;password&#x60;. &#x60;managed_identity&#x60; is for Azure Database for PostgreSQL: it signs in as the Azure managed identity of the deployment&#39;s collection agent, which must run in Azure. It takes no secret, and an optional &#x60;identity_client_id&#x60;. &#x60;user&#x60; is then the PostgreSQL role the identity signs in as. Its &#x60;host&#x60; must end in &#x60;.postgres.database.azure.com&#x60;, &#x60;.postgres.database.usgovcloudapi.net&#x60;, &#x60;.postgres.database.chinacloudapi.cn&#x60;, and it cannot be combined with &#x60;rds_proxy&#x60; or &#x60;ssl_disabled&#x60;. | [optional] 
+**identity_client_id** | **str** | Client ID of the user-assigned managed identity Monte Carlo signs in as, for &#x60;managed_identity&#x60;. Leave it out to sign in as the agent&#39;s system-assigned identity. | [optional] 
 
 ## Example
 

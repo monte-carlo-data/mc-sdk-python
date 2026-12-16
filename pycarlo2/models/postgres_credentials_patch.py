@@ -10,9 +10,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
 from typing import Any, ClassVar, Dict, Optional
 from typing_extensions import Annotated
+from pycarlo2.models.postgres_auth_mode import PostgresAuthMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -22,8 +23,10 @@ class PostgresCredentialsPatch(BaseModel):
     A change to existing PostgreSQL credentials.
     
     A field left out is unchanged. A setting or an `ssl_*` field set to null is cleared. `password`
-    set to null is unchanged. `host`, `port`, `db_name` and `user` cannot be cleared. Sending an
-    empty body returns the credentials as they are.
+    set to null is unchanged. `identity_client_id` set to null is cleared. `host`, `port`,
+    `db_name`, `user` and `auth_mode` cannot be cleared. A new `auth_mode` drops the fields and the
+    secret of the old one, so send the new mode's fields with it. Sending an empty body returns the
+    credentials as they are.
     """ # noqa: E501
     host: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = Field(default=None, description="Hostname of the database endpoint. Changing it requires sending the credentials' secrets again.")
     port: Optional[Annotated[int, Field(le=65535, strict=True, ge=1)]] = Field(default=None, description="Port the database listens on.")
@@ -36,7 +39,22 @@ class PostgresCredentialsPatch(BaseModel):
     ssl_verify_identity: Optional[StrictBool] = Field(default=None, description="Check the certificate and that it names the host.")
     ssl_skip_cert_verification: Optional[StrictBool] = Field(default=None, description="Encrypt the connection without checking the server's certificate.")
     rds_proxy: Optional[StrictBool] = Field(default=None, description="Whether `host` is an Amazon RDS Proxy endpoint.")
-    __properties: ClassVar[List[str]] = ["host", "port", "db_name", "user", "password", "ssl_ca_data", "ssl_disabled", "ssl_verify_cert", "ssl_verify_identity", "ssl_skip_cert_verification", "rds_proxy"]
+    auth_mode: Optional[PostgresAuthMode] = Field(default=None, description="How Monte Carlo signs in. `password` takes `password`. `managed_identity` is for Azure Database for PostgreSQL: it signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. `user` is then the PostgreSQL role the identity signs in as. Its `host` must end in `.postgres.database.azure.com`, `.postgres.database.usgovcloudapi.net`, `.postgres.database.chinacloudapi.cn`, and it cannot be combined with `rds_proxy` or `ssl_disabled`.")
+    identity_client_id: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity.")
+    __properties: ClassVar[List[str]] = ["host", "port", "db_name", "user", "password", "ssl_ca_data", "ssl_disabled", "ssl_verify_cert", "ssl_verify_identity", "ssl_skip_cert_verification", "rds_proxy", "auth_mode", "identity_client_id"]
+
+    @field_validator('identity_client_id')
+    def identity_client_id_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not isinstance(value, str):
+            value = str(value)
+
+        if not re.match(r"^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$", value):
+            raise ValueError(r"must validate the regular expression /^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$/")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -132,6 +150,16 @@ class PostgresCredentialsPatch(BaseModel):
         if self.rds_proxy is None and "rds_proxy" in self.model_fields_set:
             _dict['rds_proxy'] = None
 
+        # set to None if auth_mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.auth_mode is None and "auth_mode" in self.model_fields_set:
+            _dict['auth_mode'] = None
+
+        # set to None if identity_client_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.identity_client_id is None and "identity_client_id" in self.model_fields_set:
+            _dict['identity_client_id'] = None
+
         return _dict
 
     @classmethod
@@ -154,7 +182,9 @@ class PostgresCredentialsPatch(BaseModel):
             "ssl_verify_cert": obj.get("ssl_verify_cert"),
             "ssl_verify_identity": obj.get("ssl_verify_identity"),
             "ssl_skip_cert_verification": obj.get("ssl_skip_cert_verification"),
-            "rds_proxy": obj.get("rds_proxy")
+            "rds_proxy": obj.get("rds_proxy"),
+            "auth_mode": obj.get("auth_mode"),
+            "identity_client_id": obj.get("identity_client_id")
         })
         return _obj
 

@@ -71,6 +71,7 @@ docs/AzureKeyVaultCredentialsIn.md
 docs/AzureKeyVaultCredentialsOut.md
 docs/AzureKeyVaultCredentialsPatch.md
 docs/AzureKeyVaultCredentialsValidateIn.md
+docs/AzureSqlDatabaseAuthMode.md
 docs/AzureSqlDatabaseCredentialsChangeValidateIn.md
 docs/AzureSqlDatabaseCredentialsIn.md
 docs/AzureSqlDatabaseCredentialsOut.md
@@ -351,6 +352,7 @@ docs/PineconeCredentialsIn.md
 docs/PineconeCredentialsOut.md
 docs/PineconeCredentialsPatch.md
 docs/PineconeCredentialsValidateIn.md
+docs/PostgresAuthMode.md
 docs/PostgresCredentialsChangeValidateIn.md
 docs/PostgresCredentialsIn.md
 docs/PostgresCredentialsOut.md
@@ -567,6 +569,7 @@ pycarlo2/models/azure_key_vault_credentials_in.py
 pycarlo2/models/azure_key_vault_credentials_out.py
 pycarlo2/models/azure_key_vault_credentials_patch.py
 pycarlo2/models/azure_key_vault_credentials_validate_in.py
+pycarlo2/models/azure_sql_database_auth_mode.py
 pycarlo2/models/azure_sql_database_credentials_change_validate_in.py
 pycarlo2/models/azure_sql_database_credentials_in.py
 pycarlo2/models/azure_sql_database_credentials_out.py
@@ -834,6 +837,7 @@ pycarlo2/models/pinecone_credentials_in.py
 pycarlo2/models/pinecone_credentials_out.py
 pycarlo2/models/pinecone_credentials_patch.py
 pycarlo2/models/pinecone_credentials_validate_in.py
+pycarlo2/models/postgres_auth_mode.py
 pycarlo2/models/postgres_credentials_change_validate_in.py
 pycarlo2/models/postgres_credentials_in.py
 pycarlo2/models/postgres_credentials_out.py

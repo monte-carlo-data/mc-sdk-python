@@ -850,7 +850,10 @@ Store an Azure SQL Database login for connections to use.
 Monte Carlo keeps the password and returns everything else. Create the credentials first, then
 create a connection that references them. Nothing is checked against Azure SQL Database here.
 
-An account holds a limited number of credentials; past that the create is refused.
+`auth_mode` decides what else to send: `user` and `password` for `sql`, or nothing more for
+`managed_identity`, with `identity_client_id` for a user-assigned identity. A connection with
+`managed_identity` needs a deployment whose collection agent runs in Azure. An account holds
+a limited number of credentials; past that the create is refused.
 
 ### Example
 
@@ -3340,8 +3343,13 @@ Monte Carlo keeps the password and returns everything else. Create the credentia
 create a connection that references them. Nothing is checked against PostgreSQL here.
 
 Send `ssl_ca_data` to check the server against your own CA, or `ssl_disabled` to connect without
-TLS. The two cannot be combined. An account holds a limited number of credentials; past that the
-create is refused.
+TLS. The two cannot be combined.
+
+`auth_mode` decides what else to send: `password` for `password`, or nothing more for
+`managed_identity`, with `identity_client_id` for a user-assigned identity. With
+`managed_identity`, `user` is the PostgreSQL role the identity signs in as, and a connection
+needs a deployment whose collection agent runs in Azure. An account holds a limited number of
+credentials; past that the create is refused.
 
 ### Example
 
@@ -4362,9 +4370,11 @@ Monte Carlo keeps the password or the keytab and returns everything else. Create
 credentials first, then create a connection that references them. Nothing is checked
 against SQL Server here.
 
-`auth_mode` decides what else to send: `user` and `password` for `sql`, or `realm`, `kdc`,
-`principal` and one of `keytab_base64` or `password` for `kerberos`. An account holds a
-limited number of credentials; past that the create is refused.
+`auth_mode` decides what else to send: `user` and `password` for `sql`, `realm`, `kdc`,
+`principal` and one of `keytab_base64` or `password` for `kerberos`, or nothing more for
+`managed_identity`, with `identity_client_id` for a user-assigned identity. A connection with
+`managed_identity` needs a deployment whose collection agent runs in Azure. An account holds
+a limited number of credentials; past that the create is refused.
 
 ### Example
 
@@ -13810,8 +13820,10 @@ Update Azure SQL Database credentials
 Change Azure SQL Database credentials in place.
 
 Every connection using the credentials picks up the change. Send only the fields to change: a
-field left out is unchanged, and `password` set to null is unchanged. Sending an empty body
-returns the credentials as they are.
+field left out is unchanged, and `password` set to null is unchanged. A new `auth_mode` drops
+the fields and the secret of the old one. A change to `managed_identity` is refused while a
+connection using the credentials runs on a deployment with no agent in Azure. Sending an
+empty body returns the credentials as they are.
 
 ### Example
 
@@ -13888,6 +13900,7 @@ Name | Type | Description  | Notes
 **422** | Unprocessable Entity |  -  |
 **429** | Too Many Requests |  -  |
 **503** | Service Unavailable |  -  |
+**409** | Conflict |  -  |
 **401** | Authentication credentials are missing or invalid. |  -  |
 **403** | The request was authenticated, but the caller is not allowed to perform this operation. Read &#x60;code&#x60; to tell the reasons apart: &#x60;account_frozen&#x60; means the account is paused, rather than that the caller lacks permission. |  -  |
 **500** | An unexpected error prevented the request from being processed. |  -  |
@@ -16297,7 +16310,10 @@ Change PostgreSQL credentials in place.
 
 Every connection using the credentials picks up the change. Send only the fields to change: a
 field left out is unchanged, a setting or an `ssl_*` field set to null is cleared, and
-`password` set to null is unchanged. Sending an empty body returns the credentials as they are.
+`password` set to null is unchanged. A new `auth_mode` drops the fields and the secret of the
+old one. A change to `managed_identity` is refused while a connection using the credentials
+runs on a deployment with no agent in Azure. Sending an empty body returns the credentials as
+they are.
 
 ### Example
 
@@ -16374,6 +16390,7 @@ Name | Type | Description  | Notes
 **422** | Unprocessable Entity |  -  |
 **429** | Too Many Requests |  -  |
 **503** | Service Unavailable |  -  |
+**409** | Conflict |  -  |
 **401** | Authentication credentials are missing or invalid. |  -  |
 **403** | The request was authenticated, but the caller is not allowed to perform this operation. Read &#x60;code&#x60; to tell the reasons apart: &#x60;account_frozen&#x60; means the account is paused, rather than that the caller lacks permission. |  -  |
 **500** | An unexpected error prevented the request from being processed. |  -  |
@@ -17319,7 +17336,9 @@ Change SQL Server credentials in place.
 
 Every connection using the credentials picks up the change. Send only the fields to change.
 A new `auth_mode` drops the fields and the secret of the old one, so send the new mode's
-fields with it. Sending an empty body returns the credentials as they are.
+fields with it. A change to `managed_identity` is refused while a connection using the
+credentials runs on a deployment with no agent in Azure. Sending an empty body returns the
+credentials as they are.
 
 ### Example
 
@@ -17396,6 +17415,7 @@ Name | Type | Description  | Notes
 **422** | Unprocessable Entity |  -  |
 **429** | Too Many Requests |  -  |
 **503** | Service Unavailable |  -  |
+**409** | Conflict |  -  |
 **401** | Authentication credentials are missing or invalid. |  -  |
 **403** | The request was authenticated, but the caller is not allowed to perform this operation. Read &#x60;code&#x60; to tell the reasons apart: &#x60;account_frozen&#x60; means the account is paused, rather than that the caller lacks permission. |  -  |
 **500** | An unexpected error prevented the request from being processed. |  -  |

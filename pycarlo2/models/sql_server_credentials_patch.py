@@ -10,7 +10,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, Optional
 from typing_extensions import Annotated
 from pycarlo2.models.sql_server_auth_mode import SqlServerAuthMode
@@ -22,23 +22,37 @@ class SqlServerCredentialsPatch(BaseModel):
     """
     A change to existing SQL Server credentials.
     
-    A field left out is unchanged. A secret set to null is unchanged. `db_name` set to null is
-    cleared. `host`, `port` and `auth_mode` cannot be cleared. A new `auth_mode` drops the fields
-    and the secret of the old one, so send the new mode's fields with it. A new `keytab_base64`
-    drops a stored `password`, and a new `password` drops a stored keytab. Sending an empty body
-    returns the credentials as they are.
+    A field left out is unchanged. A secret set to null is unchanged. `db_name` and
+    `identity_client_id` set to null are cleared. `host`, `port` and `auth_mode` cannot be
+    cleared. A new `auth_mode` drops the fields and the secret of the old one, so send the new
+    mode's fields with it. A new `keytab_base64` drops a stored `password`, and a new `password`
+    drops a stored keytab. Sending an empty body returns the credentials as they are.
     """ # noqa: E501
     host: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = Field(default=None, description="Hostname of the database endpoint. For `kerberos`, the fully qualified name the server's service principal is registered under. Changing it requires sending the credentials' secrets again.")
     port: Optional[Annotated[int, Field(le=65535, strict=True, ge=1)]] = Field(default=None, description="Port the database listens on.")
     db_name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = Field(default=None, description="Database to connect to.")
-    auth_mode: Optional[SqlServerAuthMode] = Field(default=None, description="How Monte Carlo signs in. `sql` takes `user` and `password`. `kerberos` takes `realm`, `kdc`, `principal`, and one of `keytab_base64` or `password`.")
+    auth_mode: Optional[SqlServerAuthMode] = Field(default=None, description="How Monte Carlo signs in. `sql` takes `user` and `password`. `kerberos` takes `realm`, `kdc`, `principal`, and one of `keytab_base64` or `password`. `managed_identity` signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. Its `host` must end in `.database.windows.net`, `.database.usgovcloudapi.net` or `.database.chinacloudapi.cn`.")
+    identity_client_id: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity.")
     user: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = Field(default=None, description="SQL login Monte Carlo signs in as, for `sql`.")
     realm: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = Field(default=None, description="Kerberos realm, normally the Active Directory domain in capitals, for `kerberos`.")
     kdc: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = Field(default=None, description="Hostname of the key distribution center, optionally with `:port`, for `kerberos`. Changing it requires sending the credentials' secrets again.")
     principal: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = Field(default=None, description="Active Directory principal Monte Carlo signs in as, for `kerberos`.")
     password: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=1024)]] = Field(default=None, description="Password of `user` for `sql`, or of the Active Directory account behind `principal` for `kerberos`. Stored by Monte Carlo and never returned.")
     keytab_base64: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=32768)]] = Field(default=None, description="Base64-encoded keytab for `principal`, for `kerberos`. Send this or `password`. Stored by Monte Carlo and never returned.")
-    __properties: ClassVar[List[str]] = ["host", "port", "db_name", "auth_mode", "user", "realm", "kdc", "principal", "password", "keytab_base64"]
+    __properties: ClassVar[List[str]] = ["host", "port", "db_name", "auth_mode", "identity_client_id", "user", "realm", "kdc", "principal", "password", "keytab_base64"]
+
+    @field_validator('identity_client_id')
+    def identity_client_id_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not isinstance(value, str):
+            value = str(value)
+
+        if not re.match(r"^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$", value):
+            raise ValueError(r"must validate the regular expression /^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$/")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -99,6 +113,11 @@ class SqlServerCredentialsPatch(BaseModel):
         if self.auth_mode is None and "auth_mode" in self.model_fields_set:
             _dict['auth_mode'] = None
 
+        # set to None if identity_client_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.identity_client_id is None and "identity_client_id" in self.model_fields_set:
+            _dict['identity_client_id'] = None
+
         # set to None if user (nullable) is None
         # and model_fields_set contains the field
         if self.user is None and "user" in self.model_fields_set:
@@ -145,6 +164,7 @@ class SqlServerCredentialsPatch(BaseModel):
             "port": obj.get("port"),
             "db_name": obj.get("db_name"),
             "auth_mode": obj.get("auth_mode"),
+            "identity_client_id": obj.get("identity_client_id"),
             "user": obj.get("user"),
             "realm": obj.get("realm"),
             "kdc": obj.get("kdc"),

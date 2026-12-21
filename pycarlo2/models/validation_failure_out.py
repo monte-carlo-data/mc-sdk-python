@@ -23,7 +23,7 @@ class ValidationFailureOut(BaseModel):
     friendly_message: Optional[StrictStr] = Field(description="What went wrong, in terms a reader can act on. Null when none was given.")
     resolution: Optional[StrictStr] = Field(description="What to change to fix it. Null when there is no specific step to suggest.")
     cause: Optional[StrictStr] = Field(description="The underlying error the check ran into, as the system reported it. Values that look like passwords or tokens are masked, and long text is shortened. Null when none was reported.")
-    stack_trace: Optional[StrictStr] = Field(description="The call stack the system reported with the error, ending at the most recent call. Values that look like passwords or tokens are masked, and a long trace keeps only its end. Null when none was reported.")
+    stack_trace: Optional[StrictStr] = Field(description="Always null. Kept for compatibility. Read `cause` instead.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["friendly_message", "resolution", "cause", "stack_trace"]
 
